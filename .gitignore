@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.project/phases/
+.project/research/experiments/
+.project/HANDOVER.md
+.project/FEEDBACK.md
+test-results/
+playwright-report/
+*.log
+.DS_Store
