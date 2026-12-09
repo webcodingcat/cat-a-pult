@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: spec approved, project set up, repository public, CI green
-- Next: phase 01
+- Last done: phase 01 Field and first shot: field, aim and straight shot on desktop and phones, Pages workflow, docs
+- Next: phase 02 Hit and pop
 
 ## Open manual checks
 

@@ -8,18 +8,7 @@
 
 ## Milestone 1: first playable version
 
-- [ ] 01 Field and first shot: walking skeleton including the test harness
-      against a real desktop browser and an emulated phone, and the CI.
-      Requirements: FIELD-01, FIELD-02, SHOT-01, PUB-01, PUB-02.
-      Success criteria:
-      1. The page shows the upright field with offset rows of bubbles, on a
-         desktop and on a phone screen.
-      2. The player aims with mouse or finger, sees the aiming line and
-         fires a bubble.
-      3. Unit and browser tests run locally with one command each, and
-         lint, unit tests and build run on GitHub for every push.
-      4. The built page works under the sub-path `/cat-a-pult/` of its
-         later public address.
+- [x] 01 Field and first shot (FIELD-01, FIELD-02, SHOT-01, PUB-01, PUB-02)
 - [ ] 02 Hit and pop. Requirements: SHOT-02, SHOT-03, SHOT-04, POP-01,
       POP-02, ROUND-02. Depends on: 01.
       Success criteria:

@@ -123,11 +123,11 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 | ----------- | ----- | ---- |
-| FIELD-01    | 01    |      |
-| FIELD-02    | 01    |      |
-| SHOT-01     | 01    |      |
-| PUB-01      | 01    |      |
-| PUB-02      | 01    |      |
+| FIELD-01 | 01 | x |
+| FIELD-02 | 01 | x |
+| SHOT-01 | 01 | x |
+| PUB-01 | 01 | x |
+| PUB-02 | 01 | x |
 | SHOT-02     | 02    |      |
 | SHOT-03     | 02    |      |
 | SHOT-04     | 02    |      |
