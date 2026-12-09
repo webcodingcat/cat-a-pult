@@ -38,14 +38,18 @@ The game is a static single-page app written in TypeScript and built with
 Vite.
 
 - `src/core/` holds the rules and state of a round: the bubble grid, the shot,
-  aiming limits and the tunable `defaultConfig`. It works in field units (one
+  the sticking of shots on the grid, popping and falling groups, the score and
+  the tunable `defaultConfig`. It works in field units (one
   unit is one bubble diameter), does not touch the browser and is advanced by
-  `game.update(dtMs)`, which returns a list of events (so far only `fired`).
+  `game.update(dtMs)`, which returns a list of events (`fired`, `bounced`, `stuck`, `popped`, `fell`).
+  A round can start from a given grid (`GameStart`), which the tests use.
 - `src/render/` draws the game state on a canvas, fitted to the window, and
-  receives the events (`handle`, which does not animate anything yet). `src/render/theme.ts` holds the colours. The canvas
+  receives the events (`handle`, which does not animate anything yet).
+  `src/render/theme.ts` holds the colours. The canvas
   carries `data-phase` and `data-aim` (degrees) attributes for tests.
 - `src/input/` turns pointer input into `game.aim` and `game.fire`. It needs
   only an object with `toField(clientX, clientY)`, which the renderer is.
+- `src/ui/hud.ts` shows the score in a row above the field.
 - `src/main.ts` wires them together and runs the frame loop with a fixed
   time step.
 
