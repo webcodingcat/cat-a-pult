@@ -15,6 +15,9 @@ the first release)
 - Move the mouse over the field to aim the cannon; the aiming line follows.
 - Click to fire. On a touch screen, press and drag to aim, and lift your
   finger to fire.
+- The bubble in the cannon is the one you fire; the smaller bubble at its
+  lower left comes next. The cannon only hands out colours that are still on
+  the field.
 - The shot bounces off the side walls and sticks to the first bubble (or the
   top of the field) it touches.
 - A group of three or more bubbles of the same colour pops. Bubbles that are
