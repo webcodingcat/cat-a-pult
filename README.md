@@ -15,7 +15,8 @@ the first release)
 - Move the mouse over the field to aim the cannon; the aiming line follows.
 - Click to fire. On a touch screen, press and drag to aim, and lift your
   finger to fire.
-- The shot bounces off the side walls and sticks to the bubbles at the top.
+- The shot flies in a straight line through the bubbles and disappears when it
+  leaves the field. Bouncing and sticking are not in the game yet.
 - Scoring, clearing groups and the other screens are not in the game yet.
 
 ## Prerequisites and setup

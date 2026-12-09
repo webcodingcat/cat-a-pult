@@ -29,10 +29,11 @@ high score.
     `grid: Grid`, `shot: {x, y, vx, vy, kind} | null`, `aimAngle`,
     `current: BubbleKind`, `next: BubbleKind`, `score`, `gauge` (0..1),
     `rowsAdded`, `elapsedMs`
-  - `Grid`: rows of cells `BubbleKind | null`, plus `offsetParity` (which
-    rows are shifted by half a unit; flips when a row is added, so bubbles
-    keep their x position); helpers `neighbours(cell)`, `cellCentre(cell)`,
-    `nearestFreeCell(x, y)`
+  - `Grid`: rows of cells `BubbleKind | null`, plus `columns` and
+    `offsetParity` (which rows are shifted by half a unit; flips when a row
+    is added, so bubbles keep their x position); helpers
+    `rowLength(grid, row)`, `neighbours(grid, cell)`,
+    `cellCentre(grid, cell)`, `nearestFreeCell(grid, x, y)`
   - `BubbleKind`: `{type: 'colour', colour: number}`; a tagged union so
     further types can be added
   - `GameEvent`: `{type: 'fired'} | {type: 'bounced', x, y} | {type:

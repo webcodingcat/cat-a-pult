@@ -40,9 +40,9 @@ Vite.
 - `src/core/` holds the rules and state of a round: the bubble grid, the shot,
   aiming limits and the tunable `defaultConfig`. It works in field units (one
   unit is one bubble diameter), does not touch the browser and is advanced by
-  `game.update(dtMs)`, which returns events (fired, bounced, stuck, ...).
+  `game.update(dtMs)`, which returns a list of events (so far only `fired`).
 - `src/render/` draws the game state on a canvas, fitted to the window, and
-  animates the events. `src/render/theme.ts` holds the colours. The canvas
+  receives the events (`handle`, which does not animate anything yet). `src/render/theme.ts` holds the colours. The canvas
   carries `data-phase` and `data-aim` (degrees) attributes for tests.
 - `src/input/` turns pointer input into `game.aim` and `game.fire`. It needs
   only an object with `toField(clientX, clientY)`, which the renderer is.
