@@ -1,11 +1,16 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import {
+  type Cell,
   cellCentre,
+  connectedGroup,
   createGame,
   defaultConfig,
+  floatingCells,
   type GameConfig,
+  nearestFreeCell,
   rowLength,
 } from "./index.ts";
+import { makeGrid } from "./test-grid.ts";
 
 const rowHeight = Math.sqrt(3) / 2;
 
@@ -51,4 +56,156 @@ test("core/FIELD_01", () => {
       }
     }
   }
+});
+
+// Grids below have 5 columns: unshifted rows hold 5 cells, shifted rows 4.
+const rowY = (r: number) => 0.5 + r * rowHeight;
+
+describe("core/SHOT_03 nearest free cell", () => {
+  const cases: {
+    name: string;
+    lines: string[];
+    point: { x: number; y: number };
+    expected: Cell | null;
+  }[] = [
+    {
+      name: "point under a bubble gives the cell below it",
+      lines: [". . r . .", ". . . .", ". . . . ."],
+      point: { x: 2.4, y: 1.5 },
+      expected: { row: 1, col: 1 },
+    },
+    {
+      name: "point beside a bubble in a shifted row",
+      lines: [". r . . .", ". r . .", ". . . . ."],
+      point: { x: 3.1, y: 1.4 },
+      expected: { row: 1, col: 2 },
+    },
+    {
+      name: "gap in the top row",
+      lines: ["r r . r r", ". . . ."],
+      point: { x: 2.5, y: 0.6 },
+      expected: { row: 0, col: 2 },
+    },
+    {
+      name: "an occupied closer cell is skipped",
+      lines: ["r r r r r", ". . . .", ". . . . ."],
+      point: { x: 2.4, y: 0.6 },
+      expected: { row: 1, col: 1 },
+    },
+    {
+      name: "a free cell with no neighbour and not in row 0 is skipped",
+      lines: ["r . . . .", ". . . .", ". . . . ."],
+      point: { x: 3.5, y: rowY(2) },
+      expected: { row: 0, col: 3 },
+    },
+    {
+      name: "a full grid gives null",
+      lines: ["r r r r r", "r r r r"],
+      point: { x: 2.5, y: 1 },
+      expected: null,
+    },
+  ];
+
+  test.each(cases)("$name", ({ lines, point, expected }) => {
+    const grid = makeGrid(lines, 0, 5);
+    expect(nearestFreeCell(grid, point.x, point.y)).toEqual(expected);
+  });
+});
+
+describe("core/POP_01 group", () => {
+  const cases: {
+    name: string;
+    lines: string[];
+    parity: 0 | 1;
+    start: Cell;
+    expected: Cell[];
+  }[] = [
+    {
+      name: "a straight line",
+      lines: ["r r r g g"],
+      parity: 0,
+      start: { row: 0, col: 1 },
+      expected: [
+        { row: 0, col: 0 },
+        { row: 0, col: 1 },
+        { row: 0, col: 2 },
+      ],
+    },
+    {
+      name: "a group linked across a shifted row",
+      lines: ["r g g g g", "r g g g", ". r . . ."],
+      parity: 0,
+      start: { row: 0, col: 0 },
+      expected: [
+        { row: 0, col: 0 },
+        { row: 1, col: 0 },
+        { row: 2, col: 1 },
+      ],
+    },
+    {
+      name: "a same-colour cell touching only through another colour is left out",
+      lines: ["r r g r .", "g g . ."],
+      parity: 0,
+      start: { row: 0, col: 0 },
+      expected: [
+        { row: 0, col: 0 },
+        { row: 0, col: 1 },
+      ],
+    },
+    {
+      name: "an empty start cell gives []",
+      lines: [". r r . ."],
+      parity: 0,
+      start: { row: 0, col: 0 },
+      expected: [],
+    },
+    {
+      name: "parity 1 gives the same group for the same bubbles",
+      lines: ["r g g g", "g r g g g", "r g g g"],
+      parity: 1,
+      start: { row: 0, col: 0 },
+      expected: [
+        { row: 0, col: 0 },
+        { row: 1, col: 1 },
+        { row: 2, col: 0 },
+      ],
+    },
+  ];
+
+  test.each(cases)("$name", ({ lines, parity, start, expected }) => {
+    const grid = makeGrid(lines, parity, 5);
+    expect(connectedGroup(grid, start)).toEqual(expected);
+  });
+});
+
+describe("core/POP_02 floating", () => {
+  const cases: { name: string; lines: string[]; expected: Cell[] }[] = [
+    {
+      name: "everything hanging gives []",
+      lines: ["r g b r g", "g . b .", ". . r . ."],
+      expected: [],
+    },
+    {
+      name: "a cluster cut off below a gap is returned",
+      lines: ["r r r r r", ". . . .", "g b . . ."],
+      expected: [
+        { row: 2, col: 0 },
+        { row: 2, col: 1 },
+      ],
+    },
+    {
+      name: "a cell held only diagonally through a shifted row stays",
+      lines: ["r . . . .", "g . . .", ". b . y ."],
+      expected: [{ row: 2, col: 3 }],
+    },
+    {
+      name: "an empty grid gives []",
+      lines: [". . . . .", ". . . ."],
+      expected: [],
+    },
+  ];
+
+  test.each(cases)("$name", ({ lines, expected }) => {
+    expect(floatingCells(makeGrid(lines, 0, 5))).toEqual(expected);
+  });
 });

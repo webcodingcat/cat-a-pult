@@ -5,6 +5,119 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 createGame takes an optional start
+
+- Type: decision
+- Phase: phase 02
+- What: createGame gets an optional third parameter start with a given grid plus current and next bubble.
+- Why: Tests set up exact grids; existing calls stay unchanged.
+- Cost of change: low
+
+## 2026-12-10 Grid helpers connectedGroup and floatingCells
+
+- Type: decision
+- Phase: phase 02
+- What: core adds connectedGroup and floatingCells next to nearestFreeCell, which returns Cell or null.
+- Why: Pop and fall rules are tested once where they are implemented.
+- Cost of change: low
+
+## 2026-12-10 Events after sticking in fixed order
+
+- Type: decision
+- Phase: phase 02
+- What: After a shot sticks, stuck, popped and fell come in the same update in this order.
+- Why: Tests and renderer rely on one order.
+- Cost of change: low
+
+## 2026-12-10 HUD score without its own test
+
+- Type: decision
+- Phase: phase 02
+- What: The HUD score display has no test row; ROUND-02 is proven by the core score.
+- Why: Unit tests run without a DOM and the HUD is glue that phase 03 extends.
+- Cost of change: low
+
+## 2026-12-10 Renderer keeps room for the HUD
+
+- Type: decision
+- Phase: phase 02
+- What: createRenderer takes an optional height kept free for the HUD (default 0), and expectFieldFits checks HUD and canvas together.
+- Why: Field and HUD must fit the screen together.
+- Cost of change: low
+
+## 2026-12-10 Shots bounce off side walls without limit
+
+- Type: assumption
+- Phase: phase 02
+- What: A flying bubble bounces off the left or right wall as soon as its edge reaches it, any number of times, and never leaves the field at the top.
+- Why: SHOT-02 does not limit bounces.
+- Cost of change: low
+- Replaces: 2026-12-10 Shots fly straight until phase 02
+
+## 2026-12-10 Contact without leeway
+
+- Type: assumption
+- Phase: phase 02
+- What: A flying bubble stops when its centre is one bubble width from another bubble or its edge touches the top.
+- Why: Simplest rule that matches SHOT-03.
+- Cost of change: low
+
+## 2026-12-10 Snap to the nearest attached free cell
+
+- Type: assumption
+- Phase: phase 02
+- What: A stopped bubble snaps into the nearest free cell that hangs from the top row or touches a bubble; with none, the shot is dropped.
+- Why: Keeps every stuck bubble attached.
+- Cost of change: low
+
+## 2026-12-10 Only the fired bubble's group pops
+
+- Type: assumption
+- Phase: phase 02
+- What: Only a group of three or more completed by the fired bubble pops; groups in the starting rows stay.
+- Why: Matches the usual rule and keeps the start field stable.
+- Cost of change: low
+
+## 2026-12-10 Loose bubbles of any colour fall
+
+- Type: assumption
+- Phase: phase 02
+- What: After a pop every bubble no longer connected to the top row falls.
+- Why: POP-02 names no colour condition.
+- Cost of change: low
+
+## 2026-12-10 Pop and fall without animation until phase 04
+
+- Type: assumption
+- Phase: phase 02
+- What: Popped and fallen bubbles disappear at once in this phase.
+- Why: Animations belong to LOOK-02 in phase 04.
+- Cost of change: low
+
+## 2026-12-10 Cannon colours from the field
+
+- Type: assumption
+- Phase: phase 02
+- What: Cannon bubbles are drawn from colours still on the field, vanished colours in current and next are replaced, and an empty field draws from all six.
+- Why: Avoids bubbles that can never be matched.
+- Cost of change: low
+
+## 2026-12-10 Next bubble at the bottom left of the cannon
+
+- Type: assumption
+- Phase: phase 02
+- What: The next bubble is drawn at the bottom left of the cannon at about three quarters of normal size.
+- Why: UI-SPEC leaves the exact place open.
+- Cost of change: low
+
+## 2026-12-10 HUD row with the score above the field
+
+- Type: assumption
+- Phase: phase 02
+- What: A HUD row above the field shows "Score" in small grey text above the number; HUD and field fit the screen together, so the field gets slightly smaller.
+- Why: ROUND-02 needs a visible score; phase 03 completes the HUD.
+- Cost of change: low
+
 ## 2026-12-10 Grid rows of 11 and 10 cells, field 11 units wide
 
 - Type: decision
@@ -67,14 +180,6 @@ Format:
 - Phase: phase 01
 - What: Phase 01 adds a colour and style for the aiming line and the cannon to UI-SPEC.md within the existing neon palette.
 - Why: UI-SPEC.md names none and both are built in phase 01.
-- Cost of change: low
-
-## 2026-12-10 Shots fly straight until phase 02
-
-- Type: assumption
-- Phase: phase 01
-- What: Until bounce and sticking exist, a fired bubble flies straight through the bubbles and the next shot is ready once it leaves the field.
-- Why: SHOT-02 and SHOT-03 belong to phase 02; phase 01 needs a complete shot.
 - Cost of change: low
 
 ## 2026-12-10 Round starts on page load until the start screen exists
