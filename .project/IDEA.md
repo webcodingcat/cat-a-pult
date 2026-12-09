@@ -74,6 +74,8 @@ is built for now.
 
 - Levels with a fixed starting field that are won by clearing them.
 - An online leaderboard.
+- Symbols on the bubbles, so players with a colour vision deficiency can
+  tell them apart.
 - Adding the game to the phone's home screen and playing offline.
 - Further languages (for example German) and a language switch.
 

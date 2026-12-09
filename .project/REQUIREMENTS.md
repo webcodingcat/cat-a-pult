@@ -114,6 +114,7 @@ until a milestone takes it in.
 | Native mobile app                       | Non-goal in IDEA.md                                                     |
 | Levels with a win condition             | Possible later; the first version is endless                            |
 | Online leaderboard                      | Possible later; needs a server                                          |
+| Symbols on bubbles for colour vision deficiency | Possible later; the user: not yet in version 1 |
 | Home-screen install and offline play    | Possible later                                                          |
 | Further languages and a language switch | Possible later; the first version ships English only, prepared for more |
 | Resuming a round after a reload         | Assumption: only the high score is kept                                 |

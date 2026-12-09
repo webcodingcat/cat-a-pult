@@ -5,6 +5,22 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 Biome leaves Markdown and the planning documents alone
+
+- Type: decision
+- Phase: spec
+- What: Biome ignores `.project/` and all Markdown files.
+- Why: Its Markdown formatter folded the success criteria of ROADMAP.md into one line at the setup, which `wcc check` rejects; the roadmap was restored.
+- Cost of change: low
+
+## 2026-12-10 No symbols on bubbles in version 1
+
+- Type: decision
+- Phase: spec
+- What: Bubbles are told apart by colour only in the first version; symbols for players with a colour vision deficiency are possible later.
+- Why: The user: "the symbols do not come in version 1 yet".
+- Cost of change: low
+
 ## 2026-12-10 Repository created public
 
 - Type: decision
