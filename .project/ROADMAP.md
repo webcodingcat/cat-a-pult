@@ -9,12 +9,7 @@
 ## Milestone 1: first playable version
 
 - [x] 01 Field and first shot (FIELD-01, FIELD-02, SHOT-01, PUB-01, PUB-02)
-- [ ] 02 Hit and pop. Requirements: SHOT-02, SHOT-03, SHOT-04, POP-01,
-      POP-02, ROUND-02. Depends on: 01.
-      Success criteria:
-      1. A shot bounces off the side walls and sticks in the grid.
-      2. Groups of three or more of one colour pop, loose bubbles fall.
-      3. The score counts up; current and next bubble are shown.
+- [x] 02 Hit and pop (SHOT-02, SHOT-03, SHOT-04, POP-01, POP-02, ROUND-02)
 - [ ] 03 Pressure and round. Requirements: ROW-01, ROW-02, ROW-03,
       ROUND-01, ROUND-03, ROUND-04, ROUND-05, ROUND-06, I18N-01. Depends on:
       02.

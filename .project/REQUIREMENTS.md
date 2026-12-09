@@ -128,12 +128,12 @@ until a milestone takes it in.
 | SHOT-01 | 01 | x |
 | PUB-01 | 01 | x |
 | PUB-02 | 01 | x |
-| SHOT-02     | 02    |      |
-| SHOT-03     | 02    |      |
-| SHOT-04     | 02    |      |
-| POP-01      | 02    |      |
-| POP-02      | 02    |      |
-| ROUND-02    | 02    |      |
+| SHOT-02 | 02 | x |
+| SHOT-03 | 02 | x |
+| SHOT-04 | 02 | x |
+| POP-01 | 02 | x |
+| POP-02 | 02 | x |
+| ROUND-02 | 02 | x |
 | ROW-01      | 03    |      |
 | ROW-02      | 03    |      |
 | ROW-03      | 03    |      |

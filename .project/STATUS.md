@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: phase 01 Field and first shot: field, aim and straight shot on desktop and phones, Pages workflow, docs
-- Next: phase 02 Hit and pop
+- Last done: phase 02 Hit and pop: wall bounce, sticking, popping, falling, score in a HUD row, next bubble, docs
+- Next: phase 03 Pressure and round
 
 ## Open manual checks
 
