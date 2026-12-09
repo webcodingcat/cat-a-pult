@@ -87,9 +87,8 @@ high score.
   over.
 - Interface: `createUi(root, t, handlers: {onStart, onPause, onResume,
   onRestart}): Ui`; `Ui.show(screen: 'start' | 'play' | 'pause' | 'over')`;
-  `Ui.update(state, highScore)`. Built so far: `createHud(parent, before):
-  Hud` (`update(score)`, `height`) in `src/ui/hud.ts`, a row of fixed
-  height in `#stage` above the canvas; it joins `createUi` in phase 03.
+  `Ui.update(state, highScore, newHighScore?)`; `Ui.height` (read-only,
+  the room the HUD row takes in `#stage` before the canvas).
 - Depends on: core (types), i18n
 
 ### i18n (`src/i18n/`)
@@ -104,7 +103,9 @@ high score.
 ### storage (`src/storage.ts`)
 
 - Purpose: keeps the high score on the device.
-- Interface: `loadHighScore(): number`, `saveHighScore(score)`; format in
+- Interface: `loadHighScore(store?): number`, `saveHighScore(score,
+  store?): boolean` (true for a new best); `store` defaults to a guarded
+  `localStorage`; format in
   DECISIONS.md ("High score storage format").
 - Depends on: nothing
 

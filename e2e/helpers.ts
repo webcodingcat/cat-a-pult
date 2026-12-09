@@ -21,9 +21,13 @@ export function field(page: Page): Locator {
 /**
  * Installs the fake clock before the page loads, opens the game under the
  * base URL and pauses the clock, then runs one frame so the data attributes
- * are set. From here on time moves only through `step`.
+ * are set. Unless `play` is false it then starts the round with Play on the
+ * start screen. From here on time moves only through `step`.
  */
-export async function openGame(page: Page): Promise<void> {
+export async function openGame(
+  page: Page,
+  { play = true }: { play?: boolean } = {},
+): Promise<void> {
   await page.clock.install({ time: T0 });
   await page.goto("./");
   await page.clock.pauseAt(new Date(T0.getTime() + 10_000));
@@ -31,6 +35,49 @@ export async function openGame(page: Page): Promise<void> {
   await expect(field(page)).toHaveAttribute("data-phase", /.+/, {
     timeout: 2_000,
   });
+  if (play) await startRound(page);
+}
+
+/** A screen of the game: a dialog named by its title. */
+export function dialog(page: Page, title: string): Locator {
+  return page.getByRole("dialog", { name: title });
+}
+
+/**
+ * Presses a button inside a shown dialog and runs one frame. The click is
+ * forced because the paused fake clock holds back the animation frames
+ * Playwright waits for before a normal click.
+ */
+export async function pressInDialog(
+  page: Page,
+  title: string,
+  button: string,
+): Promise<void> {
+  const screen = dialog(page, title);
+  await expect(screen).toBeVisible({ timeout: 2_000 });
+  await screen
+    .getByRole("button", { name: button, exact: true })
+    .click({ force: true, timeout: 2_000 });
+  await step(page);
+}
+
+/** Presses Play on the start screen and waits until it is hidden. */
+export async function startRound(page: Page): Promise<void> {
+  await pressInDialog(page, "Cat-a-Pult", "Play");
+  await expect(dialog(page, "Cat-a-Pult")).toBeHidden({ timeout: 2_000 });
+}
+
+/** The pressure gauge in the HUD. */
+export function gauge(page: Page): Locator {
+  return page.locator('#hud [role="progressbar"]');
+}
+
+/** The gauge in whole percent (`aria-valuenow`). */
+export async function readGauge(page: Page): Promise<number> {
+  const value = await gauge(page).getAttribute("aria-valuenow", {
+    timeout: 2_000,
+  });
+  return Number.parseFloat(value ?? "NaN");
 }
 
 /** Advances the fake clock; frames run as they would in real time. */
