@@ -1,7 +1,14 @@
-import { cellCentre, nearestFreeCell, rowLength } from "./grid.ts";
+import {
+  cellCentre,
+  connectedGroup,
+  floatingCells,
+  nearestFreeCell,
+  rowLength,
+} from "./grid.ts";
 import { createRandom } from "./random.ts";
 import type {
   BubbleKind,
+  Cell,
   Game,
   GameConfig,
   GameEvent,
@@ -30,9 +37,13 @@ export function createGame(
   }
   const grid: Grid = { columns, offsetParity, rows };
 
-  const draw = (): BubbleKind => {
+  const colourSet = (): Set<number> => {
     const present = new Set<number>();
     for (const row of rows) for (const k of row) if (k) present.add(k.colour);
+    return present;
+  };
+  const draw = (): BubbleKind => {
+    const present = colourSet();
     const pool = present.size
       ? [...present].sort((x, y) => x - y)
       : Array.from({ length: config.colours }, (_, i) => i);
@@ -75,6 +86,28 @@ export function createGame(
       }
     }
     return false;
+  };
+
+  const clear = (cells: Cell[]) => {
+    for (const c of cells) (rows[c.row] as (BubbleKind | null)[])[c.col] = null;
+  };
+  const resolve = (cell: Cell) => {
+    const group = connectedGroup(grid, cell);
+    if (group.length < 3) return;
+    const kind = rows[cell.row]?.[cell.col] as BubbleKind;
+    clear(group);
+    pending.push({ type: "popped", cells: group, kind });
+    state.score += config.pointsPerPop * group.length;
+    const fallen = floatingCells(grid);
+    if (fallen.length) {
+      clear(fallen);
+      pending.push({ type: "fell", cells: fallen });
+      state.score += config.pointsPerFall * fallen.length;
+    }
+    const present = colourSet();
+    if (!present.size) return;
+    if (!present.has(state.current.colour)) state.current = draw();
+    if (!present.has(state.next.colour)) state.next = draw();
   };
 
   const maxStepMs = 5;
@@ -128,6 +161,7 @@ export function createGame(
         if (cell) {
           (rows[cell.row] as (BubbleKind | null)[])[cell.col] = shot.kind;
           pending.push({ type: "stuck", cell });
+          resolve(cell);
         }
         state.shot = null;
         state.phase = "aiming";

@@ -381,6 +381,8 @@ describe("core/SHOT_04", () => {
     };
     check();
     for (let i = 0; i < 30; i++) {
+      // once the shots have cleared the field, any colour is allowed
+      if (coloursOn(game).size === 0) break;
       fly(game, deg(30 + ((i * 37) % 121)));
       check();
     }
