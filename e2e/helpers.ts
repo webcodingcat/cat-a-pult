@@ -96,7 +96,16 @@ export async function touchFinger(page: Page) {
 
 /** Asserts that the field canvas fits the viewport, keeps 11:15 and is centred. */
 export async function expectFieldFits(page: Page): Promise<void> {
-  const box = await canvasBox(page);
+  const canvas = await canvasBox(page);
+  const hud = await page.locator("#hud").boundingBox({ timeout: 2_000 });
+  if (!hud) throw new Error("HUD row has no box");
+  const top0 = Math.min(hud.y, canvas.y);
+  const box = {
+    x: canvas.x,
+    y: top0,
+    width: canvas.width,
+    height: canvas.y + canvas.height - top0,
+  };
   const view = await page.evaluate(() => ({
     width: window.innerWidth,
     height: window.innerHeight,
@@ -111,7 +120,7 @@ export async function expectFieldFits(page: Page): Promise<void> {
   expect(right, "right inside").toBeGreaterThanOrEqual(-tol);
   expect(bottom, "bottom inside").toBeGreaterThanOrEqual(-tol);
   expect(
-    Math.abs((box.width * FIELD.height) / FIELD.width - box.height),
+    Math.abs((canvas.width * FIELD.height) / FIELD.width - canvas.height),
     "ratio 11:15",
   ).toBeLessThanOrEqual(tol);
   expect(Math.abs(left - right), "centred horizontally").toBeLessThanOrEqual(

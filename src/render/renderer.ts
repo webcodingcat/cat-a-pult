@@ -12,6 +12,7 @@ export interface Renderer {
 export function createRenderer(
   canvas: HTMLCanvasElement,
   config: Readonly<GameConfig>,
+  hudHeight = 0,
 ): Renderer {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("2d canvas is not available");
@@ -22,28 +23,24 @@ export function createRenderer(
 
   function resize(): void {
     const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const vh = window.innerHeight - hudHeight;
     const cssW = Math.min(vw, (vh * width) / height);
     const cssH = (cssW * height) / width;
     const dpr = window.devicePixelRatio || 1;
     canvas.style.width = `${cssW}px`;
     canvas.style.height = `${cssH}px`;
-    canvas.style.marginLeft = `${(vw - cssW) / 2}px`;
-    canvas.style.marginTop = `${(vh - cssH) / 2}px`;
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
     scale = canvas.width / width;
     sprites = buildSprites((0.5 * scale) / dpr, dpr);
   }
 
-  function bubble(kind: BubbleKind, x: number, y: number): void {
+  function bubble(kind: BubbleKind, x: number, y: number, size = 1): void {
     const sprite = sprites[kind.colour];
     if (!sprite || !ctx) return;
-    ctx.drawImage(
-      sprite,
-      x * scale - sprite.width / 2,
-      y * scale - sprite.height / 2,
-    );
+    const w = sprite.width * size;
+    const h = sprite.height * size;
+    ctx.drawImage(sprite, x * scale - w / 2, y * scale - h / 2, w, h);
   }
 
   function draw(state: Readonly<GameState>, _nowMs: number): void {
@@ -98,6 +95,7 @@ export function createRenderer(
     ctx.restore();
 
     bubble(state.current, cx, cy);
+    bubble(state.next, cx - 1.3, cy, 0.75);
     if (state.shot) bubble(state.shot.kind, state.shot.x, state.shot.y);
   }
 
