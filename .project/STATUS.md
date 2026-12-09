@@ -19,7 +19,7 @@ STATUS: IN_PROGRESS
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- none
+- DOC-03 (01): README and developer documentation read well for their audience
 
 ## Open decisions
 
