@@ -22,3 +22,41 @@ npx playwright install chromium webkit
 | `npm run format`    | Fixes formatting and safe lint findings.                                                                         |
 | `npm run test`      | Runs the unit tests (seconds).                                                                                   |
 | `npm run e2e`       | Builds the game and runs the browser tests on a desktop browser and two emulated phones. Port 4173 must be free. |
+
+## Tests
+
+- `npm run test` runs the unit tests with Vitest; one directory or file:
+  `npx vitest run src/core`.
+- `npm run e2e` runs the browser tests with Playwright on desktop Chromium,
+  emulated Android (Chromium) and an emulated iPhone (WebKit). Filter by name
+  with `npm run e2e -- -g <regexp>`, by browser with
+  `npm run e2e -- --project desktop|android|iphone`.
+
+## Architecture overview
+
+The game is a static single-page app written in TypeScript and built with
+Vite.
+
+- `src/core/` holds the rules and state of a round: the bubble grid, the shot,
+  aiming limits and the tunable `defaultConfig`. It works in field units (one
+  unit is one bubble diameter), does not touch the browser and is advanced by
+  `game.update(dtMs)`, which returns events (fired, bounced, stuck, ...).
+- `src/render/` draws the game state on a canvas, fitted to the window, and
+  animates the events. `src/render/theme.ts` holds the colours. The canvas
+  carries `data-phase` and `data-aim` (degrees) attributes for tests.
+- `src/input/` turns pointer input into `game.aim` and `game.fire`. It needs
+  only an object with `toField(clientX, clientY)`, which the renderer is.
+- `src/main.ts` wires them together and runs the frame loop with a fixed
+  time step.
+
+To extend the game, change the numbers in `src/core/config.ts`, add bubble
+kinds in `src/core/types.ts` and their look in `src/render/theme.ts`.
+
+## Deployment
+
+A push to `main` runs `.github/workflows/pages.yml`, which builds the game
+and publishes `dist/` with GitHub Pages. Pages must be enabled once in the
+repository settings with the source "GitHub Actions"; the game is then served
+at https://webcodingcat.github.io/cat-a-pult/. The CI workflow
+(`.github/workflows/ci.yml`) runs the checks on `main`, on `wcc/milestone-*`
+branches and on pull requests.
