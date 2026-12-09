@@ -21,7 +21,8 @@ high score.
 
 - Purpose: rules and state of a round, deterministic, no DOM access.
 - Interface:
-  - `createGame(config: GameConfig, seed: number): Game`
+  - `createGame(config: GameConfig, seed: number, start?: GameStart): Game`
+    (`start`: a given grid plus current and next bubble)
   - `Game.state: Readonly<GameState>`; `Game.aim(angleRad)`,
     `Game.fire()`, `Game.pause()`, `Game.resume()`,
     `Game.update(dtMs): GameEvent[]`
@@ -33,7 +34,8 @@ high score.
     `offsetParity` (which rows are shifted by half a unit; flips when a row
     is added, so bubbles keep their x position); helpers
     `rowLength(grid, row)`, `neighbours(grid, cell)`,
-    `cellCentre(grid, cell)`, `nearestFreeCell(grid, x, y)`
+    `cellCentre(grid, cell)`, `nearestFreeCell(grid, x, y): Cell | null`,
+    `connectedGroup(grid, cell)`, `floatingCells(grid)`
   - `BubbleKind`: `{type: 'colour', colour: number}`; a tagged union so
     further types can be added
   - `GameEvent`: `{type: 'fired'} | {type: 'bounced', x, y} | {type:
@@ -59,7 +61,8 @@ high score.
 ### render (`src/render/`)
 
 - Purpose: draws a `GameState` and running animations onto the canvas.
-- Interface: `createRenderer(canvas, config: Readonly<GameConfig>): Renderer`; `Renderer.resize()`;
+- Interface: `createRenderer(canvas, config: Readonly<GameConfig>, hudHeight = 0): Renderer`
+  (`hudHeight`: screen height kept free above the field for the HUD); `Renderer.resize()`;
   `Renderer.handle(events: GameEvent[])` starts animations;
   `Renderer.draw(state, nowMs)`; `Renderer.toField(clientX, clientY): {x,
   y}` converts screen to field units. Reflects `state.phase` and the aim
@@ -84,7 +87,9 @@ high score.
   over.
 - Interface: `createUi(root, t, handlers: {onStart, onPause, onResume,
   onRestart}): Ui`; `Ui.show(screen: 'start' | 'play' | 'pause' | 'over')`;
-  `Ui.update(state, highScore)`.
+  `Ui.update(state, highScore)`. Built so far: `createHud(parent, before):
+  Hud` (`update(score)`, `height`) in `src/ui/hud.ts`, a row of fixed
+  height in `#stage` above the canvas; it joins `createUi` in phase 03.
 - Depends on: core (types), i18n
 
 ### i18n (`src/i18n/`)
