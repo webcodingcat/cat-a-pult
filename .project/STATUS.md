@@ -9,8 +9,8 @@ STATUS: READY
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: spec approved, project set up locally
-- Next: create the GitHub repository (waits for the user), then phase 01
+- Last done: spec approved, project set up, repository created
+- Next: phase 01
 
 ## Open manual checks
 

@@ -5,6 +5,14 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 Repository created public
+
+- Type: decision
+- Phase: spec
+- What: The GitHub repository WebCodingCat/cat-a-pult is created public right away, not private first.
+- Why: The user at the setup: "Yes, create it, but public right away".
+- Cost of change: low
+
 ## 2026-12-10 Approval of the spec for milestone 1
 
 - Type: approval

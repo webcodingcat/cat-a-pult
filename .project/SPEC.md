@@ -40,8 +40,8 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 
 ## Repository
 
-- Host: https://github.com/WebCodingCat/cat-a-pult, public; the user makes
-  it public themselves
+- Host: https://github.com/WebCodingCat/cat-a-pult, public from its
+  creation (the user's decision at the setup)
 - Tool: `gh` logged in with the scopes repo and workflow
 - Licence: MIT
 - CI: `.github/workflows/ci.yml`, on pushes to `main` and `wcc/milestone-*`
