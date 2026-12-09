@@ -6,11 +6,11 @@ STATUS: READY
 
 <!-- One or two sentences per line; details belong in the phase folder. -->
 
-- Milestone: -
+- Milestone: 1
 - Phase: -
-- Base branch: -
-- Last done: -
-- Next: -
+- Base branch: wcc/milestone-1
+- Last done: spec approved, project set up locally
+- Next: create the GitHub repository (waits for the user), then phase 01
 
 ## Open manual checks
 
