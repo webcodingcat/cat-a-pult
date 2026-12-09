@@ -43,6 +43,11 @@ it is built.
 - Gauge: horizontal bar above the field, fills left to right, accent,
   danger above 80 %
 - HUD value: label in muted text above a number
+- Cannon: a short barrel in walls-and-lines `#2a2a4a` with an accent
+  `#00f0ff` outline, centred at the bottom of the field, turning with the
+  aim; the current bubble sits at its base
+- Aiming line: dashed line in accent `#00f0ff` at 60 % opacity from the
+  cannon in the aiming direction to the edge of the field
 
 ## Views
 

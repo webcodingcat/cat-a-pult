@@ -29,10 +29,11 @@ high score.
     `grid: Grid`, `shot: {x, y, vx, vy, kind} | null`, `aimAngle`,
     `current: BubbleKind`, `next: BubbleKind`, `score`, `gauge` (0..1),
     `rowsAdded`, `elapsedMs`
-  - `Grid`: rows of cells `BubbleKind | null`, plus `offsetParity` (which
-    rows are shifted by half a unit; flips when a row is added, so bubbles
-    keep their x position); helpers `neighbours(cell)`, `cellCentre(cell)`,
-    `nearestFreeCell(x, y)`
+  - `Grid`: rows of cells `BubbleKind | null`, plus `columns` and
+    `offsetParity` (which rows are shifted by half a unit; flips when a row
+    is added, so bubbles keep their x position); helpers
+    `rowLength(grid, row)`, `neighbours(grid, cell)`,
+    `cellCentre(grid, cell)`, `nearestFreeCell(grid, x, y)`
   - `BubbleKind`: `{type: 'colour', colour: number}`; a tagged union so
     further types can be added
   - `GameEvent`: `{type: 'fired'} | {type: 'bounced', x, y} | {type:
@@ -47,16 +48,18 @@ high score.
     popped bubble, 20 per fallen bubble
   - Angles are radians, 0 = right, π/2 = straight up, measured at the
     cannon. Field origin top left, x right, y down; `fieldWidth` = columns
-    - 0.5 units; rows are √3/2 units apart, the first row centre at y =
+    units (unshifted rows hold `columns` cells, shifted rows one less); rows are √3/2 units apart, the first row centre at y =
       0.5. `Game.config: Readonly<GameConfig>` and `fieldSize(config):
     {width, height}` give render and input the field size, the cannon
       position and the lose line.
+    `angleTowards(config, point): number` gives the aim angle from the
+    cannon towards a field point, limited to the allowed range.
 - Depends on: nothing
 
 ### render (`src/render/`)
 
 - Purpose: draws a `GameState` and running animations onto the canvas.
-- Interface: `createRenderer(canvas): Renderer`; `Renderer.resize()`;
+- Interface: `createRenderer(canvas, config: Readonly<GameConfig>): Renderer`; `Renderer.resize()`;
   `Renderer.handle(events: GameEvent[])` starts animations;
   `Renderer.draw(state, nowMs)`; `Renderer.toField(clientX, clientY): {x,
   y}` converts screen to field units. Reflects `state.phase` and the aim
@@ -68,8 +71,9 @@ high score.
 ### input (`src/input/`)
 
 - Purpose: turns pointer and keyboard input into calls on the game.
-- Interface: `attachInput(canvas, renderer, game): () => void` (returns
-  detach). Pointer move or drag aims, pointer up fires; arrow left/right
+- Interface: `attachInput(canvas, renderer: FieldMapper, game): () =>
+  void` (returns detach; `FieldMapper` is any object with `toField`, such
+  as the renderer). Pointer move or drag aims, pointer up fires; arrow left/right
   aim, space fires, `P` or Escape pauses.
 - Depends on: core, render (`toField`)
 

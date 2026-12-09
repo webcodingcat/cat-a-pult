@@ -5,6 +5,94 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 Grid rows of 11 and 10 cells, field 11 units wide
+
+- Type: decision
+- Phase: phase 01
+- What: Unshifted rows hold 11 cells and shifted rows 10, so the field is 11 x 15 units and fieldWidth equals columns.
+- Why: The former formula fieldWidth = columns - 0.5 could not hold 11 cells in an unshifted row.
+- Cost of change: medium
+
+## 2026-12-10 Renderer takes the game config
+
+- Type: decision
+- Phase: phase 01
+- What: createRenderer(canvas, config) receives the field size, cannon and palette size from the config.
+- Why: GameState does not carry them; the parameter is an addition to the interface.
+- Cost of change: low
+
+## 2026-12-10 Aim helper angleTowards in core
+
+- Type: decision
+- Phase: phase 01
+- What: core exports angleTowards(config, point); a point at or below the cannon aims at 10 degrees on the right and 170 on the left.
+- Why: Input and tests share one tested aim rule.
+- Cost of change: low
+
+## 2026-12-10 data-aim in degrees with one decimal, aim starts straight up
+
+- Type: decision
+- Phase: phase 01
+- What: The canvas attribute data-aim holds the aim angle in degrees rounded to one decimal, starting at 90.0.
+- Why: Browser tests read it; it is not used elsewhere.
+- Cost of change: low
+
+## 2026-12-10 Bubbles without glow until phase 04
+
+- Type: decision
+- Phase: phase 01
+- What: Phase 01 draws bubbles as pre-rendered sprites with fill and white highlight, without the glow.
+- Why: The glow belongs to LOOK-01 in phase 04.
+- Cost of change: low
+
+## 2026-12-10 Input depends on a FieldMapper, not the renderer
+
+- Type: decision
+- Phase: phase 01
+- What: Input receives any object with toField, so render and input are built independently.
+- Why: Lets both plans run in parallel and keeps input testable.
+- Cost of change: low
+
+## 2026-12-10 Field fits the screen keeping its proportions
+
+- Type: assumption
+- Phase: phase 01
+- What: The field scales to fit the screen keeping its proportions and is centred; on slim portrait phones it fills the width with empty bands above and below.
+- Why: FIELD-02 asks for full height, which an 11 x 15 field cannot have on slim phones without distortion.
+- Cost of change: low
+
+## 2026-12-10 Aiming line and cannon style added to the UI spec
+
+- Type: assumption
+- Phase: phase 01
+- What: Phase 01 adds a colour and style for the aiming line and the cannon to UI-SPEC.md within the existing neon palette.
+- Why: UI-SPEC.md names none and both are built in phase 01.
+- Cost of change: low
+
+## 2026-12-10 Shots fly straight until phase 02
+
+- Type: assumption
+- Phase: phase 01
+- What: Until bounce and sticking exist, a fired bubble flies straight through the bubbles and the next shot is ready once it leaves the field.
+- Why: SHOT-02 and SHOT-03 belong to phase 02; phase 01 needs a complete shot.
+- Cost of change: low
+
+## 2026-12-10 Round starts on page load until the start screen exists
+
+- Type: assumption
+- Phase: phase 01
+- What: The round starts as soon as the page loads until the start screen of phase 03 exists.
+- Why: ROUND-06 belongs to phase 03.
+- Cost of change: low
+
+## 2026-12-10 README gets the play link before Pages is live
+
+- Type: assumption
+- Phase: phase 01
+- What: The README links to https://webcodingcat.github.io/cat-a-pult/ and shows badges now; screenshots follow in phase 04; Pages itself is switched on at the release.
+- Why: The address is settled; the Pages API reports Pages as off and the default token cannot switch it on.
+- Cost of change: low
+
 ## 2026-12-10 Biome leaves Markdown and the planning documents alone
 
 - Type: decision
