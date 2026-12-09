@@ -70,8 +70,9 @@ high score.
 ### input (`src/input/`)
 
 - Purpose: turns pointer and keyboard input into calls on the game.
-- Interface: `attachInput(canvas, renderer, game): () => void` (returns
-  detach). Pointer move or drag aims, pointer up fires; arrow left/right
+- Interface: `attachInput(canvas, renderer: FieldMapper, game): () =>
+  void` (returns detach; `FieldMapper` is any object with `toField`, such
+  as the renderer). Pointer move or drag aims, pointer up fires; arrow left/right
   aim, space fires, `P` or Escape pauses.
 - Depends on: core, render (`toField`)
 
