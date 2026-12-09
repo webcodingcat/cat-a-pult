@@ -26,6 +26,15 @@ export interface GameConfig {
   pointsPerFall: number;
 }
 
+/** Optional start of a round: a given grid and cannon bubbles instead of random ones. */
+export interface GameStart {
+  /** Top rows of the grid; fewer than fieldHeight rows are padded with empty rows. Copied, never kept. */
+  rows?: ReadonlyArray<ReadonlyArray<BubbleKind | null>>;
+  offsetParity?: 0 | 1; // default 0
+  current?: BubbleKind; // default: drawn from the colours on the grid
+  next?: BubbleKind; // default: drawn from the colours on the grid
+}
+
 export interface Shot {
   x: number;
   y: number;
