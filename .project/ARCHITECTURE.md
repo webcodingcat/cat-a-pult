@@ -47,16 +47,18 @@ high score.
     popped bubble, 20 per fallen bubble
   - Angles are radians, 0 = right, π/2 = straight up, measured at the
     cannon. Field origin top left, x right, y down; `fieldWidth` = columns
-    - 0.5 units; rows are √3/2 units apart, the first row centre at y =
+    units (unshifted rows hold `columns` cells, shifted rows one less); rows are √3/2 units apart, the first row centre at y =
       0.5. `Game.config: Readonly<GameConfig>` and `fieldSize(config):
     {width, height}` give render and input the field size, the cannon
       position and the lose line.
+    `angleTowards(config, point): number` gives the aim angle from the
+    cannon towards a field point, limited to the allowed range.
 - Depends on: nothing
 
 ### render (`src/render/`)
 
 - Purpose: draws a `GameState` and running animations onto the canvas.
-- Interface: `createRenderer(canvas): Renderer`; `Renderer.resize()`;
+- Interface: `createRenderer(canvas, config: Readonly<GameConfig>): Renderer`; `Renderer.resize()`;
   `Renderer.handle(events: GameEvent[])` starts animations;
   `Renderer.draw(state, nowMs)`; `Renderer.toField(clientX, clientY): {x,
   y}` converts screen to field units. Reflects `state.phase` and the aim
