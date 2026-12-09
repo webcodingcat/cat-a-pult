@@ -49,7 +49,7 @@ export function createRenderer(
   function draw(state: Readonly<GameState>, _nowMs: number): void {
     if (!ctx) return;
     canvas.dataset.phase = state.phase;
-    canvas.dataset.aim = String((state.aimAngle * 180) / Math.PI);
+    canvas.dataset.aim = ((state.aimAngle * 180) / Math.PI).toFixed(1);
     ctx.fillStyle = theme.field;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
