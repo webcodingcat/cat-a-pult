@@ -10,7 +10,7 @@ STATUS: READY
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: spec approved, project set up, repository created
-- Next: phase 01
+- Next: get the first CI run on GitHub green (no run starts yet, see setup), then phase 01
 
 ## Open manual checks
 
