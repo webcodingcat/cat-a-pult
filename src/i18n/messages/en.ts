@@ -1,7 +1,7 @@
 export const en = {
   title: "Cat-a-Pult",
   rulesAim:
-    "Aim with the mouse or your finger, then click or lift to fling a bubble.",
+    "Aim with the mouse, your finger or the arrow keys; click, lift or press Space to fire.",
   rulesPop: "Match three or more of a colour to pop them; loose bubbles fall.",
   rulesPressure:
     "The pressure bar brings new rows. Keep them off the line! P or Escape pauses.",
