@@ -74,6 +74,8 @@ is built for now.
 
 - Levels with a fixed starting field that are won by clearing them.
 - An online leaderboard.
+- Symbols on the bubbles, so players with a colour vision deficiency can
+  tell them apart.
 - Adding the game to the phone's home screen and playing offline.
 - Further languages (for example German) and a language switch.
 
@@ -96,7 +98,7 @@ is built for now.
 
 - End users: players. Controls and rules are explained on the start screen
   of the game. The README is aimed at players: what the game is, a link to
-  play it, how it is played, with badges and screenshots.
+  play it, how it is played, with badges and a screenshot.
 - Developers: the user and possible outside contributors of the public
   repository; a developer documentation of its own under `docs/` (run,
   test, build, structure, deployment).

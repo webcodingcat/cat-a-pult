@@ -1,4 +1,4 @@
-STATUS: READY
+STATUS: DONE
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -6,11 +6,11 @@ STATUS: READY
 
 <!-- One or two sentences per line; details belong in the phase folder. -->
 
-- Milestone: -
+- Milestone: 1
 - Phase: -
-- Base branch: -
-- Last done: -
-- Next: -
+- Base branch: wcc/milestone-1
+- Last done: phase 05 High score off the play bar (start and game-over screens show it), one centred README screenshot; milestone 1 complete, all end-to-end tests green
+- Next: Release of milestone 1
 
 ## Open manual checks
 

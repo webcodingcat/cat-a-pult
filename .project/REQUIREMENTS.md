@@ -55,6 +55,9 @@ or a browser), `none` (wiring or configuration the tests around it cover),
   start a new round (goal 2) [e2e]
 - ROUND-04 The high score is still there after a reload on the same device
   (goal 2) [e2e]
+- ROUND-07 During a round the bar above the field shows the score but not
+  the high score; the start screen and the game-over screen show the high
+  score (goal 2) [e2e]
 - ROUND-05 Player can pause and resume; while paused nothing moves and the
   gauge does not fill (goal 2) [unit]
 - ROUND-06 A start screen explains controls and rules in English and starts
@@ -89,7 +92,7 @@ They hold at the close of every phase, measured against what is built so
 far, and belong to no single phase.
 
 - DOC-01 The README is written for players: what the game is, the link to
-  play, how it is played, badges and screenshots; every relative link and
+  play, how it is played, badges and one screenshot; every relative link and
   image in it resolves, and the play link is the public address named in
   SPEC.md [unit]
 - DOC-02 Every npm script of the project is described in the developer
@@ -114,6 +117,7 @@ until a milestone takes it in.
 | Native mobile app                       | Non-goal in IDEA.md                                                     |
 | Levels with a win condition             | Possible later; the first version is endless                            |
 | Online leaderboard                      | Possible later; needs a server                                          |
+| Symbols on bubbles for colour vision deficiency | Possible later; the user: not yet in version 1 |
 | Home-screen install and offline play    | Possible later                                                          |
 | Further languages and a language switch | Possible later; the first version ships English only, prepared for more |
 | Resuming a round after a reload         | Assumption: only the high score is kept                                 |
@@ -122,27 +126,28 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 | ----------- | ----- | ---- |
-| FIELD-01    | 01    |      |
-| FIELD-02    | 01    |      |
-| SHOT-01     | 01    |      |
-| PUB-01      | 01    |      |
-| PUB-02      | 01    |      |
-| SHOT-02     | 02    |      |
-| SHOT-03     | 02    |      |
-| SHOT-04     | 02    |      |
-| POP-01      | 02    |      |
-| POP-02      | 02    |      |
-| ROUND-02    | 02    |      |
-| ROW-01      | 03    |      |
-| ROW-02      | 03    |      |
-| ROW-03      | 03    |      |
-| ROUND-01    | 03    |      |
-| ROUND-03    | 03    |      |
-| ROUND-04    | 03    |      |
-| ROUND-05    | 03    |      |
-| ROUND-06    | 03    |      |
-| I18N-01     | 03    |      |
-| SHOT-05     | 04    |      |
-| LOOK-01     | 04    |      |
-| LOOK-02     | 04    |      |
-| LOOK-03     | 04    |      |
+| FIELD-01 | 01 | x |
+| FIELD-02 | 01 | x |
+| SHOT-01 | 01 | x |
+| PUB-01 | 01 | x |
+| PUB-02 | 01 | x |
+| SHOT-02 | 02 | x |
+| SHOT-03 | 02 | x |
+| SHOT-04 | 02 | x |
+| POP-01 | 02 | x |
+| POP-02 | 02 | x |
+| ROUND-02 | 02 | x |
+| ROW-01 | 03 | x |
+| ROW-02 | 03 | x |
+| ROW-03 | 03 | x |
+| ROUND-01 | 03 | x |
+| ROUND-03 | 03 | x |
+| ROUND-04 | 03 | x |
+| ROUND-05 | 03 | x |
+| ROUND-06 | 03 | x |
+| ROUND-07 | 05 | x |
+| I18N-01 | 03 | x |
+| SHOT-05 | 04 | x |
+| LOOK-01 | 04 | x |
+| LOOK-02 | 04 | x |
+| LOOK-03 | 04 | x |

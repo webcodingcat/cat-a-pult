@@ -43,12 +43,17 @@ it is built.
 - Gauge: horizontal bar above the field, fills left to right, accent,
   danger above 80 %
 - HUD value: label in muted text above a number
+- Cannon: a short barrel in walls-and-lines `#2a2a4a` with an accent
+  `#00f0ff` outline, centred at the bottom of the field, turning with the
+  aim; the current bubble sits at its base
+- Aiming line: dashed line in accent `#00f0ff` at 60 % opacity from the
+  cannon in the aiming direction to the edge of the field
 
 ## Views
 
-- Start: overlay with the title, three lines of rules and controls, button
-  "Play"
-- Play: HUD row (score, high score, pause button), gauge, field with the
+- Start: overlay with the title, three lines of rules and controls, the
+  high score as a HUD value (0 without a stored one), button "Play"
+- Play: HUD row (score, pause button; no high score during a round), gauge, field with the
   cannon and the current and next bubble at the bottom
 - Pause: overlay with "Paused" and button "Resume"
 - Game over: overlay with score, high score (marked when new) and button

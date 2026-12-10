@@ -21,7 +21,8 @@ high score.
 
 - Purpose: rules and state of a round, deterministic, no DOM access.
 - Interface:
-  - `createGame(config: GameConfig, seed: number): Game`
+  - `createGame(config: GameConfig, seed: number, start?: GameStart): Game`
+    (`start`: a given grid plus current and next bubble)
   - `Game.state: Readonly<GameState>`; `Game.aim(angleRad)`,
     `Game.fire()`, `Game.pause()`, `Game.resume()`,
     `Game.update(dtMs): GameEvent[]`
@@ -29,15 +30,18 @@ high score.
     `grid: Grid`, `shot: {x, y, vx, vy, kind} | null`, `aimAngle`,
     `current: BubbleKind`, `next: BubbleKind`, `score`, `gauge` (0..1),
     `rowsAdded`, `elapsedMs`
-  - `Grid`: rows of cells `BubbleKind | null`, plus `offsetParity` (which
-    rows are shifted by half a unit; flips when a row is added, so bubbles
-    keep their x position); helpers `neighbours(cell)`, `cellCentre(cell)`,
-    `nearestFreeCell(x, y)`
+  - `Grid`: rows of cells `BubbleKind | null`, plus `columns` and
+    `offsetParity` (which rows are shifted by half a unit; flips when a row
+    is added, so bubbles keep their x position); helpers
+    `rowLength(grid, row)`, `neighbours(grid, cell)`,
+    `cellCentre(grid, cell)`, `nearestFreeCell(grid, x, y): Cell | null`,
+    `connectedGroup(grid, cell)`, `floatingCells(grid)`
   - `BubbleKind`: `{type: 'colour', colour: number}`; a tagged union so
     further types can be added
   - `GameEvent`: `{type: 'fired'} | {type: 'bounced', x, y} | {type:
-    'stuck', cell} | {type: 'popped', cells, kind} | {type: 'fell', cells}
-    | {type: 'rowAdded'} | {type: 'over'}`
+    'stuck', cell} | {type: 'popped', cells, kind} | {type: 'fell', cells,
+    kinds} | {type: 'rowAdded'} | {type: 'over'}`; in `fell`, `kinds[i]` is
+    the kind of `cells[i]`
   - `GameConfig` (defaults, all tunable): 11 columns; 6 colours; 8 start
     rows; `fieldHeight` 15 units; `cannon` at `{x: fieldWidth / 2, y:
     14.25}`; `loseRow` 14 (the round is over when a bubble rests in this
@@ -47,16 +51,19 @@ high score.
     popped bubble, 20 per fallen bubble
   - Angles are radians, 0 = right, π/2 = straight up, measured at the
     cannon. Field origin top left, x right, y down; `fieldWidth` = columns
-    - 0.5 units; rows are √3/2 units apart, the first row centre at y =
+    units (unshifted rows hold `columns` cells, shifted rows one less); rows are √3/2 units apart, the first row centre at y =
       0.5. `Game.config: Readonly<GameConfig>` and `fieldSize(config):
     {width, height}` give render and input the field size, the cannon
       position and the lose line.
+    `angleTowards(config, point): number` gives the aim angle from the
+    cannon towards a field point, limited to the allowed range.
 - Depends on: nothing
 
 ### render (`src/render/`)
 
 - Purpose: draws a `GameState` and running animations onto the canvas.
-- Interface: `createRenderer(canvas): Renderer`; `Renderer.resize()`;
+- Interface: `createRenderer(canvas, config: Readonly<GameConfig>, hudHeight = 0): Renderer`
+  (`hudHeight`: screen height kept free above the field for the HUD); `Renderer.resize()`;
   `Renderer.handle(events: GameEvent[])` starts animations;
   `Renderer.draw(state, nowMs)`; `Renderer.toField(clientX, clientY): {x,
   y}` converts screen to field units. Reflects `state.phase` and the aim
@@ -68,34 +75,44 @@ high score.
 ### input (`src/input/`)
 
 - Purpose: turns pointer and keyboard input into calls on the game.
-- Interface: `attachInput(canvas, renderer, game): () => void` (returns
-  detach). Pointer move or drag aims, pointer up fires; arrow left/right
-  aim, space fires, `P` or Escape pauses.
+- Interface: `attachInput(canvas, renderer: FieldMapper, game): () =>
+  void` (returns detach; `FieldMapper` is any object with `toField`, such
+  as the renderer). Pointer move or drag aims, pointer up fires.
+  `attachKeys(game): {tick(dtMs): void; detach(): void}`: held arrow
+  left/right turn the aim at `KEY_TURN_RAD_PER_S` (called once per fixed
+  step), space fires once per press; during a round arrows and space do
+  not scroll or press a focused button. `attachPauseTriggers(toggle, pause): () => void`:
+  `P` or Escape calls `toggle`, a hidden page calls `pause`.
 - Depends on: core, render (`toField`)
 
 ### ui (`src/ui/`)
 
-- Purpose: DOM HUD (score, high score, pressure gauge as
+- Purpose: DOM HUD (score, pressure gauge as
   `role="progressbar"`, pause button) and the screens start, pause, game
-  over.
+  over; the high score is shown on the start and game-over screens only.
 - Interface: `createUi(root, t, handlers: {onStart, onPause, onResume,
   onRestart}): Ui`; `Ui.show(screen: 'start' | 'play' | 'pause' | 'over')`;
-  `Ui.update(state, highScore)`.
+  `Ui.update(state, highScore, newHighScore?)`; `Ui.height` (read-only,
+  the room the HUD row takes in `#stage` before the canvas).
 - Depends on: core (types), i18n
 
 ### i18n (`src/i18n/`)
 
 - Purpose: every text the game shows.
-- Interface: `type Messages` (all keys); `messages/en.ts` exports
-  `Messages`; `createTranslator(locale: string): (key: keyof Messages,
-  params?) => string` with fallback to `en`; `locales: Record<string,
-  Messages>`. A language is added by one file and one entry in `locales`.
+- Interface: `src/i18n/index.ts` exports `type Messages` (all keys),
+  `MessageKey`, `Translate`, `locales: Record<string, Messages>` and
+  `createTranslator(locale, tables = locales): Translate`, which picks the
+  table by exact locale, then by language part, else `en`, and fills
+  `{name}` placeholders; `messages/en.ts` exports the table `en`. A
+  language is added by one file and one entry in `locales`.
 - Depends on: nothing
 
 ### storage (`src/storage.ts`)
 
 - Purpose: keeps the high score on the device.
-- Interface: `loadHighScore(): number`, `saveHighScore(score)`; format in
+- Interface: `loadHighScore(store?): number`, `saveHighScore(score,
+  store?): boolean` (true for a new best); `store` defaults to a guarded
+  `localStorage`; format in
   DECISIONS.md ("High score storage format").
 - Depends on: nothing
 
