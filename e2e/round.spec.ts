@@ -203,7 +203,7 @@ test.describe("round", () => {
   });
 
   test("ROUND_04 high score after reload", async () => {
-    const best = page.locator("#hud #high-score");
+    const best = page.locator("#start-high-score");
     await expect(best).toHaveText(String(STORED_BEST), { timeout: 2_000 });
     await page.reload();
     await step(page);
