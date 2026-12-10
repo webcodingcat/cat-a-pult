@@ -60,9 +60,10 @@ Vite.
   reacts only while a round runs.
   `attachPauseTriggers` calls back on the P and Escape keys and when the page
   becomes hidden.
-- `src/ui/ui.ts` builds the HTML around the canvas: the score, best score,
-  pause button and pressure bar above the field, and the start, pause and
-  game-over screens as dialogs.
+- `src/ui/ui.ts` builds the HTML around the canvas: the score, pause
+  button and pressure bar above the field, and the start, pause and
+  game-over screens as dialogs; the best score is shown on the start and
+  game-over screens.
 - `src/i18n/` holds the texts: `messages/en.ts` is the English table and
   `createTranslator` picks a table by the browser language, falling back to
   English.
