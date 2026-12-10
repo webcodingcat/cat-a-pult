@@ -69,7 +69,6 @@ function frame(now: number): void {
       running = false;
       isNewBest = saveHighScore(game.state.score);
       highScore = Math.max(highScore, game.state.score);
-      ui.update(game.state, highScore, isNewBest);
       ui.show("over");
     }
   }
