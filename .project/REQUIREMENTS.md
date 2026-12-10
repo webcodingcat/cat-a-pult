@@ -134,15 +134,15 @@ until a milestone takes it in.
 | POP-01 | 02 | x |
 | POP-02 | 02 | x |
 | ROUND-02 | 02 | x |
-| ROW-01      | 03    |      |
-| ROW-02      | 03    |      |
-| ROW-03      | 03    |      |
-| ROUND-01    | 03    |      |
-| ROUND-03    | 03    |      |
-| ROUND-04    | 03    |      |
-| ROUND-05    | 03    |      |
-| ROUND-06    | 03    |      |
-| I18N-01     | 03    |      |
+| ROW-01 | 03 | x |
+| ROW-02 | 03 | x |
+| ROW-03 | 03 | x |
+| ROUND-01 | 03 | x |
+| ROUND-03 | 03 | x |
+| ROUND-04 | 03 | x |
+| ROUND-05 | 03 | x |
+| ROUND-06 | 03 | x |
+| I18N-01 | 03 | x |
 | SHOT-05     | 04    |      |
 | LOOK-01     | 04    |      |
 | LOOK-02     | 04    |      |

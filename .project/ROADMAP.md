@@ -10,16 +10,7 @@
 
 - [x] 01 Field and first shot (FIELD-01, FIELD-02, SHOT-01, PUB-01, PUB-02)
 - [x] 02 Hit and pop (SHOT-02, SHOT-03, SHOT-04, POP-01, POP-02, ROUND-02)
-- [ ] 03 Pressure and round. Requirements: ROW-01, ROW-02, ROW-03,
-      ROUND-01, ROUND-03, ROUND-04, ROUND-05, ROUND-06, I18N-01. Depends on:
-      02.
-      Success criteria:
-      1. The gauge fills with time and shots and a new row arrives when it
-         is full, faster as the round goes on.
-      2. The round ends at the line above the cannon; score and high score
-         are shown and a new round can be started.
-      3. The high score survives a reload; the round can be paused.
-      4. The start screen shows controls and rules in English.
+- [x] 03 Pressure and round (ROW-01, ROW-02, ROW-03, ROUND-01, ROUND-03, ROUND-04, ROUND-05, ROUND-06, I18N-01)
 - [ ] 04 Neon look and keyboard. Requirements: SHOT-05, LOOK-01, LOOK-02,
       LOOK-03. Depends on: 03.
       Success criteria:

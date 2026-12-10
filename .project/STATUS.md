@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: phase 02 Hit and pop: wall bounce, sticking, popping, falling, score in a HUD row, next bubble, docs
-- Next: phase 03 Pressure and round
+- Last done: phase 03 Pressure and round: pressure gauge and new rows, lose line, start/pause/game-over screens, high score on the device, English text table, docs
+- Next: phase 04 Neon look and keyboard
 
 ## Open manual checks
 
