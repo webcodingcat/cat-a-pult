@@ -35,7 +35,11 @@ export function createGame(
       ),
     );
   }
-  const grid: Grid = { columns, offsetParity, rows };
+  let grid = { columns, offsetParity, rows } as {
+    columns: number;
+    offsetParity: 0 | 1;
+    rows: (BubbleKind | null)[][];
+  } satisfies Grid;
 
   const colourSet = (): Set<number> => {
     const present = new Set<number>();
@@ -110,6 +114,37 @@ export function createGame(
     if (!present.has(state.next.colour)) state.next = draw();
   };
 
+  const fillMs = () =>
+    Math.max(
+      config.gaugeMinMs,
+      config.gaugeFullMs * (1 - config.gaugeShrinkPerRow) ** state.rowsAdded,
+    );
+  const addRow = () => {
+    grid = { ...grid, offsetParity: grid.offsetParity === 0 ? 1 : 0 };
+    state.grid = grid;
+    rows.pop();
+    rows.unshift(
+      Array.from({ length: rowLength(grid, 0) }, () => ({
+        type: "colour" as const,
+        colour: Math.floor(random() * config.colours),
+      })),
+    );
+    state.rowsAdded += 1;
+    state.gauge = 0;
+    pending.push({ type: "rowAdded" });
+  };
+  const settle = () => {
+    if (state.shot) return;
+    if (state.gauge >= 1) addRow();
+    for (let r = config.loseRow; r < rows.length; r++) {
+      if (rows[r]?.some((k) => k)) {
+        state.phase = "over";
+        pending.push({ type: "over" });
+        return;
+      }
+    }
+  };
+  let pausedFrom: "aiming" | "flying" = "aiming";
   const maxStepMs = 5;
   let pending: GameEvent[] = [];
 
@@ -117,6 +152,7 @@ export function createGame(
     config,
     state,
     aim(angleRad) {
+      if (state.phase === "paused" || state.phase === "over") return;
       state.aimAngle = Math.min(
         config.maxAimRad,
         Math.max(config.minAimRad, angleRad),
@@ -124,6 +160,7 @@ export function createGame(
     },
     fire() {
       if (state.phase !== "aiming") return;
+      state.gauge += config.gaugePerShot;
       state.shot = {
         x: config.cannon.x,
         y: config.cannon.y,
@@ -136,10 +173,18 @@ export function createGame(
       state.phase = "flying";
       pending.push({ type: "fired" });
     },
-    pause() {},
-    resume() {},
+    pause() {
+      if (state.phase !== "aiming" && state.phase !== "flying") return;
+      pausedFrom = state.phase;
+      state.phase = "paused";
+    },
+    resume() {
+      if (state.phase === "paused") state.phase = pausedFrom;
+    },
     update(dtMs) {
+      if (state.phase === "paused" || state.phase === "over") return [];
       state.elapsedMs += dtMs;
+      state.gauge += dtMs / fillMs();
       let left = dtMs;
       while (state.shot && left > 0) {
         const step = Math.min(left, maxStepMs);
@@ -166,6 +211,7 @@ export function createGame(
         state.shot = null;
         state.phase = "aiming";
       }
+      settle();
       const events = pending;
       pending = [];
       return events;
