@@ -104,8 +104,9 @@ export function createGame(
     state.score += config.pointsPerPop * group.length;
     const fallen = floatingCells(grid);
     if (fallen.length) {
+      const kinds = fallen.map((c) => rows[c.row]?.[c.col] as BubbleKind);
       clear(fallen);
-      pending.push({ type: "fell", cells: fallen });
+      pending.push({ type: "fell", cells: fallen, kinds });
       state.score += config.pointsPerFall * fallen.length;
     }
     const present = colourSet();

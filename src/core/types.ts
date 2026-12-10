@@ -61,7 +61,7 @@ export type GameEvent =
   | { type: "bounced"; x: number; y: number }
   | { type: "stuck"; cell: Cell }
   | { type: "popped"; cells: Cell[]; kind: BubbleKind }
-  | { type: "fell"; cells: Cell[] }
+  | { type: "fell"; cells: Cell[]; kinds: BubbleKind[] }
   | { type: "rowAdded" }
   | { type: "over" };
 
