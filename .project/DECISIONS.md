@@ -5,6 +5,54 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 ROUND-07 has its own short browser test
+
+- Type: decision
+- Phase: phase 05
+- What: ROUND-07 is checked by its own browser test (stored high score, reload, start screen, Play, bar) instead of inside the shared full-round setup.
+- Why: It needs no played-out round and still runs when picked alone; the game-over screen is already proven by ROUND-03.
+- Cost of change: low
+
+## 2026-12-10 ROUND-04 reads the high score from the start screen
+
+- Type: decision
+- Phase: phase 05
+- What: The ROUND-04 browser test reads the kept high score from the start screen after the reload instead of from the bar; what it checks is unchanged.
+- Why: The bar no longer shows the high score.
+- Cost of change: low
+
+## 2026-12-10 DOC-01 test checks one README screenshot
+
+- Type: decision
+- Phase: phase 05
+- What: The DOC-01 unit test also checks that the README has exactly one image besides the badges, under docs/images/.
+- Why: Proves the single-screenshot change at the cheapest level without a new test file.
+- Cost of change: low
+
+## 2026-12-10 Score bar keeps its height without the high score
+
+- Type: assumption
+- Phase: phase 05
+- What: The bar above the field shows the score left and the Pause button right with empty space between, at its old 72 px height.
+- Why: The field must not move when the high score leaves the bar.
+- Cost of change: low
+
+## 2026-12-10 High score placed above the Play button on the start screen
+
+- Type: assumption
+- Phase: phase 05
+- What: The start screen shows a small grey "High score" label over the number, below the rule lines and above "Play", with the existing text; it shows the stored value at page load.
+- Why: Simplest place that needs no new text; "Play again" skips the start screen, so a new best appears there after a reload.
+- Cost of change: low
+
+## 2026-12-10 README screenshot cropped to the game area
+
+- Type: assumption
+- Phase: phase 05
+- What: The desktop screenshot is retaken after the change, clipped to the game area (bar, gauge, field), and shown 320 px wide.
+- Why: The whole 1280 px window shrunk to 320 px would leave the field only about 130 px wide.
+- Cost of change: low
+
 ## 2026-12-10 README shows one screenshot, smaller and centred
 
 - Type: change
