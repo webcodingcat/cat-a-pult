@@ -1,4 +1,4 @@
-STATUS: MANUAL_CHECK
+STATUS: READY
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -10,7 +10,7 @@ STATUS: MANUAL_CHECK
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: phase 04 Neon look and keyboard: glowing bubbles, pop and fall animations, arrow keys and space, README screenshots; milestone 1 complete, all end-to-end tests green
-- Next: manual checks of milestone 1, then Release
+- Next: phase 05, then the manual check DOC-03 and Release
 
 ## Open manual checks
 
