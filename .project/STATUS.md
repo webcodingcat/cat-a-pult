@@ -1,4 +1,4 @@
-STATUS: IN_PROGRESS
+STATUS: MANUAL_CHECK
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: phase 04 Neon look and keyboard: glowing bubbles, pop and fall animations, arrow keys and space, README screenshots; milestone 1 complete, all end-to-end tests green
-- Next: phase 05, then the manual check DOC-03 and Release
+- Last done: phase 05 High score off the play bar (start and game-over screens show it), one centred README screenshot; milestone 1 complete, all end-to-end tests green
+- Next: the manual check DOC-03, then Release
 
 ## Open manual checks
 
