@@ -51,7 +51,6 @@ export function createUi(
   handlers: UiHandlers,
 ): Ui {
   const [scoreBox, scoreEl] = stat(t("score"), "score");
-  const [bestBox, bestEl] = stat(t("highScore"), "high-score");
   const pauseBtn = el("button", {
     type: "button",
     className: "btn",
@@ -68,7 +67,7 @@ export function createUi(
   const hud = el(
     "div",
     { id: "hud" },
-    el("div", { className: "hud-row" }, scoreBox, bestBox, pauseBtn),
+    el("div", { className: "hud-row" }, scoreBox, pauseBtn),
     gauge,
   );
   root.insertBefore(hud, root.firstChild);
@@ -98,7 +97,10 @@ export function createUi(
   const rules = (["rulesAim", "rulesPop", "rulesPressure"] as const).map((k) =>
     el("p", { textContent: t(k) }),
   );
-  const start = dialog(t("title"), rules, t("play"), () => handlers.onStart());
+  const [startBestBox, startBestEl] = stat(t("highScore"), "start-high-score");
+  const start = dialog(t("title"), [...rules, startBestBox], t("play"), () =>
+    handlers.onStart(),
+  );
   const pause = dialog(t("paused"), [], t("resume"), () => handlers.onResume());
   const overScore = el("span", { id: "over-score" });
   const overBest = el("span", { id: "over-high-score" });
@@ -142,7 +144,7 @@ export function createUi(
       const best = Math.max(highScore, score);
       if (best !== shownBest) {
         shownBest = best;
-        bestEl.textContent = String(best);
+        startBestEl.textContent = String(best);
         overBest.textContent = String(best);
       }
       newBest.hidden = !isNew;

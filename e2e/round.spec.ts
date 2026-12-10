@@ -95,6 +95,36 @@ test.describe("round", () => {
     await step(page, 3_000);
     expect(await readGauge(page), "gauge after Play").toBeGreaterThan(0);
   });
+
+  test("ROUND_07", async ({ page }) => {
+    await openGame(page, { play: false });
+    await page.evaluate(
+      ([key, score]) =>
+        localStorage.setItem(key, JSON.stringify({ version: 1, score })),
+      [HIGH_SCORE_KEY, STORED_BEST] as const,
+    );
+    await page.reload();
+    await step(page);
+
+    // The start screen shows the stored high score.
+    const start = dialog(page, en.title);
+    await expect(start).toBeVisible({ timeout: 2_000 });
+    await expect(start.locator("#start-high-score")).toHaveText(
+      String(STORED_BEST),
+      { timeout: 2_000 },
+    );
+
+    // During the round the bar shows the score but not the high score.
+    await startRound(page);
+    const hud = page.locator("#hud");
+    await expect(hud.locator("#score")).toBeVisible({ timeout: 2_000 });
+    await expect(hud.locator("#score")).toHaveText(/\d/, { timeout: 2_000 });
+    await expect(hud.locator("#high-score")).toHaveCount(0, { timeout: 2_000 });
+    await expect(hud).not.toContainText(en.highScore, { timeout: 2_000 });
+    await expect(page.locator("#high-score")).toHaveCount(0, {
+      timeout: 2_000,
+    });
+  });
 });
 
 // ROUND_03 and ROUND_04 share one round played to its end.
@@ -173,7 +203,7 @@ test.describe("round", () => {
   });
 
   test("ROUND_04 high score after reload", async () => {
-    const best = page.locator("#hud #high-score");
+    const best = page.locator("#start-high-score");
     await expect(best).toHaveText(String(STORED_BEST), { timeout: 2_000 });
     await page.reload();
     await step(page);
