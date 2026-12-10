@@ -5,6 +5,134 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 Animation clock advances at most 100 ms per frame
+
+- Type: decision
+- Phase: phase 04
+- What: The renderer's animation clock advances at most 100 ms per drawn frame and places animations by the grid of the last drawn frame.
+- Why: A tab switch or slow frame must not skip a pop or fall animation.
+- Cost of change: low
+
+## 2026-12-10 Fallen event carries the bubble colours
+
+- Type: decision
+- Phase: phase 04
+- What: The core event for fallen bubbles gets an added field with the colour of each fallen bubble, in cell order.
+- Why: The renderer must draw bubbles that are already off the grid.
+- Cost of change: low
+
+## 2026-12-10 Pop and fall animation timings
+
+- Type: decision
+- Phase: phase 04
+- What: A popped bubble swells to about 1.3 times its size and fades in 250 ms; a fallen bubble drops about four bubble widths with growing speed and fades in 400 ms.
+- Why: Stays within the 400 ms limit of UI-SPEC.
+- Cost of change: low
+
+## 2026-12-10 Keyboard control tested only in the browser
+
+- Type: decision
+- Phase: phase 04
+- What: SHOT-05 is proven by two desktop browser tests, with no separate unit test.
+- Why: Unit tests run without a page and the keyboard logic is small.
+- Cost of change: low
+
+## 2026-12-10 Keyboard aim turns at 90 degrees per second
+
+- Type: assumption
+- Phase: phase 04
+- What: While the left or right arrow is held, the cannon turns smoothly at about 90 degrees per second; a tap turns it a little.
+- Why: Crosses the whole range in under two seconds yet allows fine aiming.
+- Cost of change: low
+
+## 2026-12-10 Only left and right arrows aim
+
+- Type: assumption
+- Phase: phase 04
+- What: Up and down arrows do nothing.
+- Why: Aiming is one angle; two keys are enough.
+- Cost of change: low
+
+## 2026-12-10 Space fires once per press
+
+- Type: assumption
+- Phase: phase 04
+- What: Holding the space bar does not keep firing.
+- Why: Avoids accidental volleys.
+- Cost of change: low
+
+## 2026-12-10 Mouse and keyboard can be mixed
+
+- Type: assumption
+- Phase: phase 04
+- What: Whichever input moved the cannon last decides the aim.
+- Why: Simplest rule without a mode switch.
+- Cost of change: low
+
+## 2026-12-10 Keys never scroll or press buttons during a round
+
+- Type: assumption
+- Phase: phase 04
+- What: During a round, space and the arrows never scroll the page and never press a focused button.
+- Why: A focused Pause button would otherwise pause on every shot.
+- Cost of change: low
+
+## 2026-12-10 Keys on menu screens press the focused button
+
+- Type: assumption
+- Phase: phase 04
+- What: On start, pause and game-over screens the arrows and space do not touch the game; space or Enter presses the focused button.
+- Why: Keeps the existing keyboard behaviour of the buttons.
+- Cost of change: low
+
+## 2026-12-10 Glow reaches a quarter bubble beyond the edge
+
+- Type: assumption
+- Phase: phase 04
+- What: The glow reaches about a quarter of a bubble's width beyond its edge; the flying bubble and the two bubbles at the cannon glow too.
+- Why: Visible neon look without bubbles running together.
+- Cost of change: low
+
+## 2026-12-10 Pop swells and fades in 250 ms
+
+- Type: assumption
+- Phase: phase 04
+- What: A popped bubble swells slightly and fades out within about 250 ms.
+- Why: Visible burst well within the 400 ms limit.
+- Cost of change: low
+
+## 2026-12-10 Fallen bubbles drop and fade in 400 ms
+
+- Type: assumption
+- Phase: phase 04
+- What: Fallen bubbles drop with growing speed and fade out within 400 ms.
+- Why: Reads as falling within the limit.
+- Cost of change: low
+
+## 2026-12-10 Animations freeze during pause
+
+- Type: assumption
+- Phase: phase 04
+- What: Running animations freeze while paused and continue on resume; those running at round end play out.
+- Why: Pause stops the whole picture; the end of a round stays readable.
+- Cost of change: low
+
+## 2026-12-10 Start screen names the keyboard
+
+- Type: assumption
+- Phase: phase 04
+- What: The start screen's control line names the arrow keys and Space too.
+- Why: Players learn the new controls where the others are explained.
+- Cost of change: low
+
+## 2026-12-10 README screenshots taken once with Playwright
+
+- Type: assumption
+- Phase: phase 04
+- What: The README gets two screenshots under docs/images/ (phone portrait, desktop, mid-round), taken once with Playwright without a new npm script.
+- Why: Success criterion 3 needs them; a script would be a new interface.
+- Cost of change: low
+
 ## 2026-12-10 HUD row is 72 px tall
 
 - Type: decision
