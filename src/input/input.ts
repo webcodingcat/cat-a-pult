@@ -54,3 +54,23 @@ export function attachInput(
     window.removeEventListener("pointercancel", onCancel);
   };
 }
+
+/** P and Escape toggle pause; a page that becomes hidden pauses. */
+export function attachPauseTriggers(
+  toggle: () => void,
+  pause: () => void,
+): () => void {
+  const onKey = (e: KeyboardEvent) => {
+    if (e.repeat) return;
+    if (e.key === "p" || e.key === "P" || e.key === "Escape") toggle();
+  };
+  const onVisibility = () => {
+    if (document.hidden) pause();
+  };
+  window.addEventListener("keydown", onKey);
+  document.addEventListener("visibilitychange", onVisibility);
+  return () => {
+    window.removeEventListener("keydown", onKey);
+    document.removeEventListener("visibilitychange", onVisibility);
+  };
+}
