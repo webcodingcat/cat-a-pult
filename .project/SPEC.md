@@ -69,7 +69,9 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 
 - D1 User documentation: `README.md`, for players, a short guide: what the
   game is, the link to play, how it is played, badges (CI, licence, play
-  link) and screenshots (kept under `docs/images/`). The controls and
+  link) and exactly one screenshot (the game on a desktop browser, kept under
+  `docs/images/`), centred and shown 320 px wide; that the game also runs
+  on phones is said in the text. The controls and
   rules are also explained on the start screen of the game.
 - D2 Developer documentation: `docs/` (entry `docs/README.md`), for the
   user and outside contributors, covers setup, every npm script, tests,

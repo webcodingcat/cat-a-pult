@@ -98,7 +98,7 @@ is built for now.
 
 - End users: players. Controls and rules are explained on the start screen
   of the game. The README is aimed at players: what the game is, a link to
-  play it, how it is played, with badges and screenshots.
+  play it, how it is played, with badges and a screenshot.
 - Developers: the user and possible outside contributors of the public
   repository; a developer documentation of its own under `docs/` (run,
   test, build, structure, deployment).

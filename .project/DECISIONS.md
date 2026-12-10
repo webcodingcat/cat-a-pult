@@ -5,6 +5,14 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 README shows one screenshot, smaller and centred
+
+- Type: change
+- Phase: feedback
+- What: The README shows exactly one screenshot (the desktop one), centred and 320 px wide; the phone screenshot is removed (phase 05). Which of the two stays and the width are Claude's choice.
+- Why: The user at the manual check asked why there are two, and decided: "only one screenshot, and that one a bit smaller and centred".
+- Cost of change: low
+
 ## 2026-12-10 High score hidden during a round
 
 - Type: change

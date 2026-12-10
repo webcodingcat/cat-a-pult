@@ -92,7 +92,7 @@ They hold at the close of every phase, measured against what is built so
 far, and belong to no single phase.
 
 - DOC-01 The README is written for players: what the game is, the link to
-  play, how it is played, badges and screenshots; every relative link and
+  play, how it is played, badges and one screenshot; every relative link and
   image in it resolves, and the play link is the public address named in
   SPEC.md [unit]
 - DOC-02 Every npm script of the project is described in the developer
