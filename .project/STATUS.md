@@ -1,4 +1,4 @@
-STATUS: MANUAL_CHECK
+STATUS: DONE
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -10,7 +10,7 @@ STATUS: MANUAL_CHECK
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: phase 05 High score off the play bar (start and game-over screens show it), one centred README screenshot; milestone 1 complete, all end-to-end tests green
-- Next: the manual check DOC-03, then Release
+- Next: Release of milestone 1
 
 ## Open manual checks
 
@@ -19,7 +19,7 @@ STATUS: MANUAL_CHECK
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- DOC-03 (01): README and developer documentation read well for their audience
+- none
 
 ## Open decisions
 
