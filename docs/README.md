@@ -47,7 +47,7 @@ Vite.
   check (`loseRow`); `game.pause()` and `game.resume()` stop and restart it.
   A round can start from a given grid (`GameStart`), which the tests use.
 - `src/render/` draws the game state on a canvas, fitted to the window, and
-  receives the events (`handle`). Popped bubbles shrink and fade, fallen
+  receives the events (`handle`). Popped bubbles swell and fade, fallen
   bubbles drop out of the field; both run on the renderer's own clock, which
   stands still while the game is paused. Bubbles are drawn from pre-rendered
   glow sprites (one per colour, built in `buildSprites`). `src/render/theme.ts`
