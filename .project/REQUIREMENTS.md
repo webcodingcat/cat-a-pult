@@ -143,7 +143,7 @@ until a milestone takes it in.
 | ROUND-05 | 03 | x |
 | ROUND-06 | 03 | x |
 | I18N-01 | 03 | x |
-| SHOT-05     | 04    |      |
-| LOOK-01     | 04    |      |
-| LOOK-02     | 04    |      |
-| LOOK-03     | 04    |      |
+| SHOT-05 | 04 | x |
+| LOOK-01 | 04 | x |
+| LOOK-02 | 04 | x |
+| LOOK-03 | 04 | x |
