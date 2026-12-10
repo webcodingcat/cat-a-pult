@@ -20,7 +20,6 @@ STATUS: MANUAL_CHECK
      milestone. -->
 
 - DOC-03 (01): README and developer documentation read well for their audience
-- LOOK-01 (04): Bubbles have loud neon colours with a glow and are easy to tell apart at a glance while playing
 - LOOK-02 (04): Popping and falling are animated and the game runs smoothly on a phone
 
 ## Open decisions
