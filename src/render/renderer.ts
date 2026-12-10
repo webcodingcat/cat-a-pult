@@ -1,6 +1,6 @@
 import type { BubbleKind, GameConfig, GameEvent, GameState } from "../core";
 import { cellCentre, rowLength } from "../core";
-import { buildSprites, theme } from "./theme.ts";
+import { buildSprites, GLOW_MARGIN, theme } from "./theme.ts";
 
 export interface Renderer {
   resize(): void;
