@@ -8,8 +8,7 @@ A neon bubble shooter for the browser, on desktop and on phones: aim and shoot
 bubbles from the cannon, clear groups, collect points and keep the field from
 filling up.
 
-**Play:** https://webcodingcat.github.io/cat-a-pult/ (the link goes live with
-the first release)
+**Play:** https://webcodingcat.github.io/cat-a-pult/
 
 <p align="center"><img src="docs/images/play-desktop.png" width="320" alt="The game on a desktop browser"></p>
 

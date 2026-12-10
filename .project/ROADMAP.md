@@ -8,11 +8,7 @@
 
 ## Milestone 1: first playable version
 
-- [x] 01 Field and first shot (FIELD-01, FIELD-02, SHOT-01, PUB-01, PUB-02)
-- [x] 02 Hit and pop (SHOT-02, SHOT-03, SHOT-04, POP-01, POP-02, ROUND-02)
-- [x] 03 Pressure and round (ROW-01, ROW-02, ROW-03, ROUND-01, ROUND-03, ROUND-04, ROUND-05, ROUND-06, I18N-01)
-- [x] 04 Neon look and keyboard (SHOT-05, LOOK-01, LOOK-02, LOOK-03)
-- [x] 05 High score off the play bar, one README screenshot (ROUND-07)
+Done: phases 01–05; tag wcc-milestone-1; v0.1.0
 
 ## Later
 
