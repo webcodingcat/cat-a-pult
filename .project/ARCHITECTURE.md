@@ -77,7 +77,8 @@ high score.
 - Interface: `attachInput(canvas, renderer: FieldMapper, game): () =>
   void` (returns detach; `FieldMapper` is any object with `toField`, such
   as the renderer). Pointer move or drag aims, pointer up fires; arrow left/right
-  aim, space fires, `P` or Escape pauses.
+  aim, space fires. `attachPauseTriggers(toggle, pause): () => void`:
+  `P` or Escape calls `toggle`, a hidden page calls `pause`.
 - Depends on: core, render (`toField`)
 
 ### ui (`src/ui/`)

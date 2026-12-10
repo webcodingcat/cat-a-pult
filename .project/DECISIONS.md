@@ -5,6 +5,22 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 HUD row is 72 px tall
+
+- Type: decision
+- Phase: phase 03
+- What: The HUD row with score, high score, gauge and pause button is 72 CSS px tall, set in index.html and reported by Ui.height.
+- Why: The gauge and pause button need room next to the score; renderer and CSS must agree.
+- Cost of change: low
+
+## 2026-12-10 A new row replaces the grid object
+
+- Type: decision
+- Phase: phase 03
+- What: When a row is added, state.grid becomes a new object with the flipped offsetParity.
+- Why: Holders of the old grid keep consistent positions; nothing relies on its identity.
+- Cost of change: low
+
 ## 2026-12-10 Gauge fill time shrinks by 3 % per row
 
 - Type: decision
