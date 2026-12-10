@@ -77,7 +77,8 @@ high score.
 - Interface: `attachInput(canvas, renderer: FieldMapper, game): () =>
   void` (returns detach; `FieldMapper` is any object with `toField`, such
   as the renderer). Pointer move or drag aims, pointer up fires; arrow left/right
-  aim, space fires, `P` or Escape pauses.
+  aim, space fires. `attachPauseTriggers(toggle, pause): () => void`:
+  `P` or Escape calls `toggle`, a hidden page calls `pause`.
 - Depends on: core, render (`toField`)
 
 ### ui (`src/ui/`)
@@ -87,24 +88,27 @@ high score.
   over.
 - Interface: `createUi(root, t, handlers: {onStart, onPause, onResume,
   onRestart}): Ui`; `Ui.show(screen: 'start' | 'play' | 'pause' | 'over')`;
-  `Ui.update(state, highScore)`. Built so far: `createHud(parent, before):
-  Hud` (`update(score)`, `height`) in `src/ui/hud.ts`, a row of fixed
-  height in `#stage` above the canvas; it joins `createUi` in phase 03.
+  `Ui.update(state, highScore, newHighScore?)`; `Ui.height` (read-only,
+  the room the HUD row takes in `#stage` before the canvas).
 - Depends on: core (types), i18n
 
 ### i18n (`src/i18n/`)
 
 - Purpose: every text the game shows.
-- Interface: `type Messages` (all keys); `messages/en.ts` exports
-  `Messages`; `createTranslator(locale: string): (key: keyof Messages,
-  params?) => string` with fallback to `en`; `locales: Record<string,
-  Messages>`. A language is added by one file and one entry in `locales`.
+- Interface: `src/i18n/index.ts` exports `type Messages` (all keys),
+  `MessageKey`, `Translate`, `locales: Record<string, Messages>` and
+  `createTranslator(locale, tables = locales): Translate`, which picks the
+  table by exact locale, then by language part, else `en`, and fills
+  `{name}` placeholders; `messages/en.ts` exports the table `en`. A
+  language is added by one file and one entry in `locales`.
 - Depends on: nothing
 
 ### storage (`src/storage.ts`)
 
 - Purpose: keeps the high score on the device.
-- Interface: `loadHighScore(): number`, `saveHighScore(score)`; format in
+- Interface: `loadHighScore(store?): number`, `saveHighScore(score,
+  store?): boolean` (true for a new best); `store` defaults to a guarded
+  `localStorage`; format in
   DECISIONS.md ("High score storage format").
 - Depends on: nothing
 

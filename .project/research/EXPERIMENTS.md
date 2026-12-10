@@ -132,3 +132,43 @@ row every bubble keeps its x and its neighbouring bubbles.
 
 Consequence: `neighbours` and `cellCentre` always take the grid with its
 parity; never cache neighbour tables across a row addition.
+
+## E6 Two minutes of fake game time in the browser tests take up to 35 s
+
+- Result: confirmed with a limit
+- Checked on: 2026-12-10, with @playwright/test 1.65.2, the game of phase 02
+  built and served on port 4173, one worker, run twice (within 3 %)
+- By: experiment
+- Status: valid
+
+How it was checked: open the game as the shared `openGame` helper does, then
+time `await page.clock.runFor(120_000)` with `Date.now()` before and after;
+repeat as 10 x 12 s and 120 x 1 s chunks.
+
+Observed: desktop 8.4 s, android (Pixel 7) 34.4-34.9 s, iphone 0.8 s, for
+all chunk sizes alike; 7 499 frames, game time exactly 120 s. The cost is the
+game's own frame (about 1.1 ms desktop, 4.6 ms Pixel 7); with an empty frame
+the run takes under 0.3 s. Consequence: a test that runs long game time
+advances in chunks of 2-5 s, stops as soon as the page shows the result, and
+sets its own `test.setTimeout` of about twice its android run. `fastForward`
+is no substitute: it gives one frame, capped at 250 ms of game time.
+
+## E7 The fake clock and localStorage survive a page reload
+
+- Result: confirmed
+- Checked on: 2026-12-10, same setup as E6, all three projects
+- By: experiment
+- Status: valid
+
+How it was checked: `clock.install({time: T0})`, `goto`, `pauseAt(T0+10s)`,
+`runFor(17)`, `localStorage.setItem("probe","42")`, `reload()`; read
+`Date.now()`, `performance.now()` and `probe`, wait 500 ms wall time, read
+again, `runFor(1000)`, read again.
+
+Observed: after the reload `Date.now()` keeps the paused fake time, `probe`
+is "42", nothing moves for 500 ms, and `runFor(1000)` advances exactly
+1000 ms with 61-62 frames. `performance.now()` restarts near 0. No frame runs
+after a reload until the test advances the clock, so a test steps once before
+reading data attributes. A `requestAnimationFrame` wrapper added by
+`addInitScript` before `clock.install` is replaced on Chromium; add such a
+wrapper with `evaluate` after each `goto` or reload.

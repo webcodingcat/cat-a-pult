@@ -5,6 +5,119 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 HUD row is 72 px tall
+
+- Type: decision
+- Phase: phase 03
+- What: The HUD row with score, high score, gauge and pause button is 72 CSS px tall, set in index.html and reported by Ui.height.
+- Why: The gauge and pause button need room next to the score; renderer and CSS must agree.
+- Cost of change: low
+
+## 2026-12-10 A new row replaces the grid object
+
+- Type: decision
+- Phase: phase 03
+- What: When a row is added, state.grid becomes a new object with the flipped offsetParity.
+- Why: Holders of the old grid keep consistent positions; nothing relies on its identity.
+- Cost of change: low
+
+## 2026-12-10 Gauge fill time shrinks by 3 % per row
+
+- Type: decision
+- Phase: phase 03
+- What: The gauge fill time is 20 s x 0.97^rowsAdded with a floor of 8 s.
+- Why: Simplest reading of "3 % per row" in the config.
+- Cost of change: low
+
+## 2026-12-10 Full gauge restarts at zero, row waits for a flying shot
+
+- Type: decision
+- Phase: phase 03
+- What: A full gauge restarts at exactly 0 and a due row arrives in the update in which the flying shot sticks.
+- Why: The grid never moves under a flying bubble.
+- Cost of change: low
+
+## 2026-12-10 New rows use all six colours
+
+- Type: decision
+- Phase: phase 03
+- What: New rows are full rows of random colours from all six colours, so cleared colours can return.
+- Why: Simplest rule; keeps the round endless.
+- Cost of change: low
+
+## 2026-12-10 Lose check after pop, fall and each new row
+
+- Type: decision
+- Phase: phase 03
+- What: The round is lost only when a bubble remains in the lose row after pop and fall, or after a new row.
+- Why: A shot that pops its group in the lose row does not end the round.
+- Cost of change: low
+
+## 2026-12-10 Pause remembers aiming or flying
+
+- Type: decision
+- Phase: phase 03
+- What: pause() keeps whether a shot was aimed or flying and resume() returns to it; P, Escape and a hidden page pause; while paused or over, update, aim and fire do nothing.
+- Why: One pause state for keys, button and page visibility.
+- Cost of change: low
+
+## 2026-12-10 Start screen on first load, Play again starts directly
+
+- Type: decision
+- Phase: phase 03
+- What: The start screen shows only on first load over the frozen field; Play again starts a new round with a new seed.
+- Why: ROUND-06 now exists; replays need no extra click.
+- Cost of change: low
+- Replaces: 2026-12-10 Round starts on page load until the start screen exists
+
+## 2026-12-10 High score saved at round end
+
+- Type: decision
+- Phase: phase 03
+- What: The high score is saved only when a round ends; the HUD shows the higher of stored best and current score; game over marks a new best.
+- Why: One write per round; the player still sees a rising best.
+- Cost of change: low
+
+## 2026-12-10 i18n placeholders and locale choice
+
+- Type: decision
+- Phase: phase 03
+- What: Messages use {name} placeholders; the table is picked by exact locale, then language, else English, from navigator.language.
+- Why: Simplest lookup that fits the prepared languages.
+- Cost of change: low
+
+## 2026-12-10 Storage functions take an optional store
+
+- Type: decision
+- Phase: phase 03
+- What: loadHighScore and saveHighScore take an optional store (default guarded localStorage) and saveHighScore returns whether it was a new best.
+- Why: Unit tests run in Node; extends the interface without breaking it.
+- Cost of change: low
+
+## 2026-12-10 Ui has a height and update with high score
+
+- Type: decision
+- Phase: phase 03
+- What: Ui gets a read-only height and update(state, highScore, newHighScore?), and the HUD sits before the canvas in #stage.
+- Why: The renderer keeps room for the HUD; extends the interface.
+- Cost of change: low
+
+## 2026-12-10 ROUND-04 browser test uses a stored high score
+
+- Type: decision
+- Phase: phase 03
+- What: The browser test stores a high score in the documented format, plays to game over without shots and checks it after a reload; saving a new best is proven by a unit test.
+- Why: A browser round cannot score reliably without a seed, and the product gets no test hook.
+- Cost of change: low
+
+## 2026-12-10 Lose line drawn in the danger colour
+
+- Type: decision
+- Phase: phase 03
+- What: The renderer draws the lose line in the danger colour of UI-SPEC.
+- Why: ARCHITECTURE says it is drawn; it shows the player the limit.
+- Cost of change: low
+
 ## 2026-12-10 createGame takes an optional start
 
 - Type: decision
@@ -180,14 +293,6 @@ Format:
 - Phase: phase 01
 - What: Phase 01 adds a colour and style for the aiming line and the cannon to UI-SPEC.md within the existing neon palette.
 - Why: UI-SPEC.md names none and both are built in phase 01.
-- Cost of change: low
-
-## 2026-12-10 Round starts on page load until the start screen exists
-
-- Type: assumption
-- Phase: phase 01
-- What: The round starts as soon as the page loads until the start screen of phase 03 exists.
-- Why: ROUND-06 belongs to phase 03.
 - Cost of change: low
 
 ## 2026-12-10 README gets the play link before Pages is live

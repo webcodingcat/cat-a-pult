@@ -60,6 +60,18 @@ export function createRenderer(
       }
     }
 
+    // Lose line at the top edge of row loseRow.
+    const loseY =
+      cellCentre(state.grid, { row: config.loseRow, col: 0 }).y - 0.5;
+    ctx.save();
+    ctx.strokeStyle = theme.danger;
+    ctx.lineWidth = Math.max(1, 0.05 * scale);
+    ctx.beginPath();
+    ctx.moveTo(0, loseY * scale);
+    ctx.lineTo(canvas.width, loseY * scale);
+    ctx.stroke();
+    ctx.restore();
+
     const cx = config.cannon.x;
     const cy = config.cannon.y;
     const dx = Math.cos(state.aimAngle);

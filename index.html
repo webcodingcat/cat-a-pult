@@ -22,16 +22,30 @@
         justify-content: center;
       }
       #stage {
+        position: relative;
         width: fit-content;
+        font-family: system-ui, sans-serif;
+        font-size: 16px;
+        color: #f2f2ff;
+      }
+      .overlay[hidden] {
+        display: none;
       }
       #hud {
         box-sizing: border-box;
         width: 0;
         min-width: 100%;
-        height: 48px;
+        height: 72px;
         padding: 4px 8px;
-        font-family: system-ui, sans-serif;
-        color: #f2f2ff;
+      }
+      .hud-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 56px;
+      }
+      .hud-stat {
+        flex: 1;
       }
       .hud-label {
         font-size: 13px;
@@ -41,6 +55,74 @@
       .hud-value {
         font-size: 20px;
         line-height: 24px;
+        font-weight: bold;
+      }
+      .gauge {
+        height: 8px;
+        background: #2a2a4a;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .gauge-fill {
+        width: 0;
+        height: 100%;
+        background: #00f0ff;
+      }
+      .gauge-fill.danger {
+        background: #ff2b6b;
+      }
+      .btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 24px;
+        font: inherit;
+        color: #00f0ff;
+        background: transparent;
+        border: 2px solid #00f0ff;
+        border-radius: 8px;
+        box-shadow: 0 0 8px #00f0ff;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: rgba(0, 240, 255, 0.15);
+      }
+      .btn:focus-visible {
+        outline: 3px solid #f2f2ff;
+        outline-offset: 2px;
+      }
+      .btn:active {
+        background: rgba(0, 240, 255, 0.3);
+        box-shadow: 0 0 2px #00f0ff;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 10, 20, 0.8);
+      }
+      .card {
+        box-sizing: border-box;
+        max-width: 90%;
+        padding: 24px;
+        text-align: center;
+        background: #11111f;
+        border: 2px solid #2a2a4a;
+        border-radius: 8px;
+      }
+      .card h2 {
+        margin: 0 0 16px;
+        font-size: 32px;
+      }
+      .card p {
+        margin: 0 0 8px;
+      }
+      .card .btn {
+        margin-top: 16px;
+      }
+      .new-best {
+        color: #00f0ff;
         font-weight: bold;
       }
       #field {

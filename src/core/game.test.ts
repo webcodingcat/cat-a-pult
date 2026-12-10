@@ -3,12 +3,14 @@ import {
   angleTowards,
   type BubbleKind,
   type Cell,
+  cellCentre,
   createGame,
   defaultConfig,
   type Game,
   type GameEvent,
   type GameStart,
   type Point,
+  rowLength,
   type Shot,
 } from "./index.ts";
 import { gridRows } from "./test-grid.ts";
@@ -382,7 +384,8 @@ describe("core/SHOT_04", () => {
     check();
     for (let i = 0; i < 30; i++) {
       // once the shots have cleared the field, any colour is allowed
-      if (coloursOn(game).size === 0) break;
+      // (a new row brings all colours, so stop at the first one)
+      if (coloursOn(game).size === 0 || game.state.rowsAdded > 0) break;
       fly(game, deg(30 + ((i * 37) % 121)));
       check();
     }
@@ -415,5 +418,244 @@ describe("core/SHOT_04", () => {
       seen.add(game.state.next.colour);
     }
     expect([...seen].sort()).toEqual([0, 1, 2, 3, 4, 5]);
+  });
+});
+
+const tick = 10;
+
+/** Updates in steps of `tick` for `ms` of game time; returns all events. */
+function advance(game: Game, ms: number): GameEvent[] {
+  const events: GameEvent[] = [];
+  for (let t = 0; t < ms - 1e-9; t += tick) events.push(...game.update(tick));
+  return events;
+}
+
+/** Updates in steps of `tick` until `done` holds for the events of a step
+ *  (deadline `deadlineMs` of game time); returns the events of that step. */
+function until(
+  game: Game,
+  done: (step: GameEvent[]) => boolean,
+  deadlineMs: number,
+): GameEvent[] {
+  for (let t = 0; t < deadlineMs; t += tick) {
+    const step = game.update(tick);
+    if (done(step)) return step;
+  }
+  throw new Error(`condition not met within ${deadlineMs} ms of game time`);
+}
+
+const hasRow = (step: GameEvent[]) => ofType(step, "rowAdded").length > 0;
+
+describe("core/ROW_01", () => {
+  test("gauge fills", () => {
+    const game = createGame(defaultConfig, 7, start(pairOfReds));
+    expect(game.state.gauge).toBe(0);
+    advance(game, 10000);
+    expect(game.state.gauge).toBeCloseTo(0.5, 6);
+
+    const shooter = createGame(defaultConfig, 7, start(pairOfReds));
+    shooter.aim(deg(90));
+    shooter.fire();
+    expect(shooter.state.gauge).toBeCloseTo(0.08, 9);
+  });
+
+  test("row arrives", () => {
+    const lines = [
+      "r y . . . . . . . . g",
+      "g . . . . . . . . b",
+      ". . . . . c . . . . .",
+    ];
+    const game = createGame(defaultConfig, 9, start(lines));
+    const before = game.state.grid;
+    const beforeRows = before.rows.map((row) => [...row]);
+    const step = until(game, hasRow, 25000);
+    const grid = game.state.grid;
+
+    expect(ofType(step, "rowAdded")).toHaveLength(1);
+    expect(game.state.rowsAdded).toBe(1);
+    expect(game.state.gauge).toBe(0);
+    expect(grid.offsetParity).toBe(1);
+    expect(grid.rows).toHaveLength(beforeRows.length);
+    expect(grid.rows[0]).toHaveLength(rowLength(grid, 0));
+    for (const cell of grid.rows[0] ?? []) {
+      expect(cell?.type).toBe("colour");
+      expect(cell?.colour).toBeGreaterThanOrEqual(0);
+      expect(cell?.colour).toBeLessThan(defaultConfig.colours);
+    }
+    for (let r = 0; r < beforeRows.length - 1; r++) {
+      expect(grid.rows[r + 1]).toEqual(beforeRows[r]);
+    }
+    for (const [r, row] of beforeRows.slice(0, 3).entries()) {
+      for (const [c, cell] of row.entries()) {
+        if (!cell) continue;
+        const oldX = cellCentre(before, { row: r, col: c }).x;
+        const newX = cellCentre(grid, { row: r + 1, col: c }).x;
+        expect(newX).toBeCloseTo(oldX, 9);
+      }
+    }
+
+    // A full gauge while a shot flies: the row waits until the shot sticks.
+    const flying = createGame(
+      defaultConfig,
+      9,
+      start(["r r . . . . . . . . ."], { current: green, next: green }),
+    );
+    until(flying, () => flying.state.gauge >= 0.93, 25000);
+    flying.aim(deg(90));
+    flying.fire();
+    expect(flying.state.gauge).toBeGreaterThanOrEqual(1);
+    const landing = until(
+      flying,
+      (step) => {
+        if (ofType(step, "stuck").length === 0) {
+          expect(hasRow(step)).toBe(false);
+          expect(flying.state.rowsAdded).toBe(0);
+          return false;
+        }
+        return true;
+      },
+      5000,
+    );
+    const types = landing.map((e) => e.type);
+    expect(types).toContain("rowAdded");
+    expect(types.indexOf("rowAdded")).toBeGreaterThan(types.indexOf("stuck"));
+    expect(flying.state.rowsAdded).toBe(1);
+    expect(flying.state.gauge).toBe(0);
+    expect(cellAt(flying, { row: 1, col: 5 })).toEqual(green);
+  });
+});
+
+describe("core/ROW_02 fills faster", () => {
+  // A lose row the grid never reaches, so rows can keep arriving.
+  const config = { ...defaultConfig, loseRow: 1000 };
+  const cases = [
+    { rowsAdded: 0, fillMs: 20000 },
+    { rowsAdded: 1, fillMs: 19400 },
+    { rowsAdded: 10, fillMs: 20000 * 0.97 ** 10 },
+    { rowsAdded: 40, fillMs: 8000 },
+  ];
+
+  test.each(cases)("$rowsAdded rows added", ({ rowsAdded, fillMs }) => {
+    const game = createGame(config, 11, start(pairOfReds));
+    while (game.state.rowsAdded < rowsAdded) {
+      until(game, hasRow, 25000);
+    }
+    expect(game.state.rowsAdded).toBe(rowsAdded);
+    expect(game.state.gauge).toBe(0);
+    advance(game, 1000);
+    expect(game.state.gauge).toBeCloseTo(1000 / fillMs, 6);
+  });
+});
+
+/** A column hanging from row 0 straight above the cannon down to row 13:
+ *  rows 0..11 alternate yellow and blue, rows 12 and 13 are red. A shot
+ *  straight up sticks in (14, 5). */
+const columnToRow13 = Array.from({ length: 14 }, (_, r) => {
+  const length = r % 2 === 0 ? 11 : 10;
+  const col = r % 2 === 0 ? 5 : 4;
+  const token = r >= 12 ? "r" : r % 2 === 0 ? "y" : "b";
+  return Array.from({ length }, (_, c) => (c === col ? token : ".")).join(" ");
+});
+
+describe("core/ROUND_01 lose line", () => {
+  const cases: {
+    name: string;
+    shot: BubbleKind | null;
+    over: boolean;
+  }[] = [
+    { name: "a shot sticks in row 14", shot: green, over: true },
+    { name: "a new row pushes a bubble into row 14", shot: null, over: true },
+    { name: "a shot whose group pops in row 14", shot: red, over: false },
+  ];
+
+  test.each(cases)("$name", ({ shot, over }) => {
+    const kind = shot ?? green;
+    const game = createGame(
+      defaultConfig,
+      13,
+      start(columnToRow13, { current: kind, next: green }),
+    );
+    let last: GameEvent[];
+    if (shot) {
+      game.aim(deg(90));
+      game.fire();
+      last = until(game, (step) => ofType(step, "stuck").length > 0, 5000);
+    } else {
+      last = until(game, hasRow, 25000);
+    }
+
+    if (!over) {
+      expect(ofType(last, "popped")[0]?.cells).toContainEqual({
+        row: 14,
+        col: 5,
+      });
+      expect(ofType(last, "over")).toEqual([]);
+      expect(game.state.phase).toBe("aiming");
+      return;
+    }
+
+    expect(game.state.phase).toBe("over");
+    expect(last.at(-1)).toEqual({ type: "over" });
+    expect(ofType(last, "over")).toHaveLength(1);
+    const { gauge, elapsedMs, aimAngle } = game.state;
+    expect(game.update(1000)).toEqual([]);
+    expect(game.state.gauge).toBe(gauge);
+    expect(game.state.elapsedMs).toBe(elapsedMs);
+    game.aim(deg(30));
+    expect(game.state.aimAngle).toBe(aimAngle);
+    game.fire();
+    expect(game.state.phase).toBe("over");
+    expect(game.state.shot).toBeNull();
+    expect(game.update(1000)).toEqual([]);
+  });
+});
+
+describe("core/ROUND_05 pause", () => {
+  const cases = [
+    { name: "paused while aiming", phase: "aiming" as const },
+    { name: "paused while flying", phase: "flying" as const },
+  ];
+
+  test.each(cases)("$name", ({ phase }) => {
+    const game = createGame(
+      defaultConfig,
+      17,
+      start(pairOfReds, { current: green, next: green }),
+    );
+    advance(game, 1000);
+    if (phase === "flying") {
+      game.aim(deg(80));
+      game.fire();
+      advance(game, 100);
+    }
+    expect(game.state.phase).toBe(phase);
+
+    game.pause();
+    expect(game.state.phase).toBe("paused");
+    const { gauge, elapsedMs, aimAngle } = game.state;
+    const shot = game.state.shot ? { ...game.state.shot } : null;
+    expect(advance(game, 2000)).toEqual([]);
+    game.aim(deg(30));
+    game.fire();
+    expect(game.update(500)).toEqual([]);
+    expect(game.state.phase).toBe("paused");
+    expect(game.state.gauge).toBe(gauge);
+    expect(game.state.elapsedMs).toBe(elapsedMs);
+    expect(game.state.aimAngle).toBe(aimAngle);
+    expect(game.state.shot).toEqual(shot);
+
+    game.resume();
+    expect(game.state.phase).toBe(phase);
+    game.update(tick);
+    expect(game.state.elapsedMs).toBeCloseTo(elapsedMs + tick, 6);
+    expect(game.state.gauge).toBeGreaterThan(gauge);
+    if (phase === "flying") {
+      expect(game.state.shot?.y).toBeLessThan(shot?.y ?? 0);
+      until(game, (step) => ofType(step, "stuck").length > 0, 5000);
+      expect(game.state.phase).toBe("aiming");
+    } else {
+      game.aim(deg(60));
+      expect(game.state.aimAngle).toBeCloseTo(deg(60), 9);
+    }
   });
 });
