@@ -45,6 +45,21 @@ test("docs/DOC_01", () => {
     "play link badge",
   ).toBe(true);
 
+  // Exactly one image apart from the badges, under docs/images/.
+  const badgeImages = new Set(badges.map((b) => b.image));
+  const images = [
+    ...[...readme.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)/g)].map(
+      (m) => m[1] ?? "",
+    ),
+    ...[...readme.matchAll(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map(
+      (m) => m[1] ?? "",
+    ),
+  ].filter((src) => !badgeImages.has(src));
+  expect(images, "images apart from the badges").toHaveLength(1);
+  expect(images[0]?.replace(/^\.\//, ""), "screenshot location").toMatch(
+    /^docs\/images\/[^/]+$/,
+  );
+
   const relative = targets(readme).filter(
     (t) => t && !/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(t),
   );
