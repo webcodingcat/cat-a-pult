@@ -21,6 +21,22 @@ export function createRenderer(
   let scale = 1; // device pixels per field unit
   let sprites: HTMLCanvasElement[] = [];
 
+  // Pop and fall animations on an own clock that stands still while paused.
+  interface Anim {
+    kind: BubbleKind;
+    x: number;
+    y: number;
+    start: number;
+    type: "pop" | "fall";
+  }
+  const POP_MS = 250;
+  const FALL_MS = 400;
+  const FALL_UNITS = 4;
+  let anims: Anim[] = [];
+  let animClock = 0;
+  let lastNow: number | null = null;
+  let grid: Readonly<GameState>["grid"] | null = null;
+
   function resize(): void {
     const vw = window.innerWidth;
     const vh = window.innerHeight - hudHeight;
@@ -44,8 +60,53 @@ export function createRenderer(
     ctx.drawImage(sprite, x * scale - w / 2, y * scale - h / 2, w, h);
   }
 
-  function draw(state: Readonly<GameState>, _nowMs: number): void {
+  function handle(events: GameEvent[]): void {
+    if (!grid) return;
+    for (const e of events) {
+      if (e.type !== "popped" && e.type !== "fell") continue;
+      e.cells.forEach((cell, i) => {
+        const kind = e.type === "popped" ? e.kind : e.kinds[i];
+        if (!kind || !grid) return;
+        const p = cellCentre(grid, cell);
+        anims.push({
+          kind,
+          x: p.x,
+          y: p.y,
+          start: animClock,
+          type: e.type === "popped" ? "pop" : "fall",
+        });
+      });
+    }
+  }
+
+  function drawAnims(): void {
     if (!ctx) return;
+    anims = anims.filter(
+      (a) => animClock - a.start < (a.type === "pop" ? POP_MS : FALL_MS),
+    );
+    for (const a of anims) {
+      const age = animClock - a.start;
+      ctx.save();
+      if (a.type === "pop") {
+        const f = age / POP_MS;
+        ctx.globalAlpha = 1 - f;
+        bubble(a.kind, a.x, a.y, 1 + 0.3 * f);
+      } else {
+        const f = age / FALL_MS;
+        ctx.globalAlpha = 1 - f;
+        bubble(a.kind, a.x, a.y + FALL_UNITS * f * f);
+      }
+      ctx.restore();
+    }
+  }
+
+  function draw(state: Readonly<GameState>, nowMs: number): void {
+    if (!ctx) return;
+    if (lastNow !== null && state.phase !== "paused") {
+      animClock += Math.min(Math.max(nowMs - lastNow, 0), 100);
+    }
+    lastNow = nowMs;
+    grid = state.grid;
     canvas.dataset.phase = state.phase;
     canvas.dataset.aim = ((state.aimAngle * 180) / Math.PI).toFixed(1);
     ctx.fillStyle = theme.field;
@@ -60,6 +121,8 @@ export function createRenderer(
         bubble(kind, p.x, p.y);
       }
     }
+
+    drawAnims();
 
     // Lose line at the top edge of row loseRow.
     const loseY =
@@ -125,7 +188,7 @@ export function createRenderer(
 
   return {
     resize,
-    handle: () => {},
+    handle,
     draw,
     toField,
   };
