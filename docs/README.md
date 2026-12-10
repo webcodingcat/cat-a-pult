@@ -60,8 +60,9 @@ Vite.
 - `src/i18n/` holds the texts: `messages/en.ts` is the English table and
   `createTranslator` picks a table by the browser language, falling back to
   English.
-- `src/storage.ts` keeps the best score in `localStorage`; it ignores
-  unreadable data and never throws.
+- `src/storage.ts` keeps the best score in `localStorage` under the key
+  `cat-a-pult.highscore` as JSON `{"version":1,"score":<number>}`; it
+  ignores unreadable data and never throws.
 - `src/main.ts` wires them together, runs the round flow (start, pause,
   game over, restart) and the frame loop with a fixed time step.
 

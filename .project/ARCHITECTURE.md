@@ -95,10 +95,12 @@ high score.
 ### i18n (`src/i18n/`)
 
 - Purpose: every text the game shows.
-- Interface: `type Messages` (all keys); `messages/en.ts` exports
-  `Messages`; `createTranslator(locale: string): (key: keyof Messages,
-  params?) => string` with fallback to `en`; `locales: Record<string,
-  Messages>`. A language is added by one file and one entry in `locales`.
+- Interface: `src/i18n/index.ts` exports `type Messages` (all keys),
+  `MessageKey`, `Translate`, `locales: Record<string, Messages>` and
+  `createTranslator(locale, tables = locales): Translate`, which picks the
+  table by exact locale, then by language part, else `en`, and fills
+  `{name}` placeholders; `messages/en.ts` exports the table `en`. A
+  language is added by one file and one entry in `locales`.
 - Depends on: nothing
 
 ### storage (`src/storage.ts`)
