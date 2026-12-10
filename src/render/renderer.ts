@@ -1,6 +1,6 @@
 import type { BubbleKind, GameConfig, GameEvent, GameState } from "../core";
 import { cellCentre, rowLength } from "../core";
-import { buildSprites, theme } from "./theme.ts";
+import { buildSprites, GLOW_MARGIN, theme } from "./theme.ts";
 
 export interface Renderer {
   resize(): void;
@@ -38,8 +38,9 @@ export function createRenderer(
   function bubble(kind: BubbleKind, x: number, y: number, size = 1): void {
     const sprite = sprites[kind.colour];
     if (!sprite || !ctx) return;
-    const w = sprite.width * size;
-    const h = sprite.height * size;
+    // The sprite is the disc plus its glow margin; the disc stays `size` wide.
+    const w = scale * size * (1 + 2 * GLOW_MARGIN);
+    const h = w;
     ctx.drawImage(sprite, x * scale - w / 2, y * scale - h / 2, w, h);
   }
 
