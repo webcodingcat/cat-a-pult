@@ -10,10 +10,14 @@ clear groups, collect points and keep the field from filling up.
 **Play:** https://webcodingcat.github.io/cat-a-pult/ (the link goes live with
 the first release)
 
+![The game on a phone](docs/images/play-phone.png)
+![The game on a desktop browser](docs/images/play-desktop.png)
+
 ## How to play
 
 - Move the mouse over the field to aim the cannon; the aiming line follows.
-- Click to fire. On a touch screen, press and drag to aim, and lift your
+  Or aim with the left and right arrow keys (hold to keep turning).
+- Click to fire, or press Space. On a touch screen, press and drag to aim, and lift your
   finger to fire.
 - The bubble in the cannon is the one you fire; the smaller bubble at its
   lower left comes next. The cannon only hands out colours that are still on

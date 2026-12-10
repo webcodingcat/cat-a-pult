@@ -47,11 +47,17 @@ Vite.
   check (`loseRow`); `game.pause()` and `game.resume()` stop and restart it.
   A round can start from a given grid (`GameStart`), which the tests use.
 - `src/render/` draws the game state on a canvas, fitted to the window, and
-  receives the events (`handle`, which does not animate anything yet).
-  `src/render/theme.ts` holds the colours. The canvas
+  receives the events (`handle`). Popped bubbles swell and fade, fallen
+  bubbles drop out of the field; both run on the renderer's own clock, which
+  stands still while the game is paused. Bubbles are drawn from pre-rendered
+  glow sprites (one per colour, built in `buildSprites`). `src/render/theme.ts`
+  holds the colours and the sprites. The canvas
   carries `data-phase` and `data-aim` (degrees) attributes for tests.
 - `src/input/` turns pointer input into `game.aim` and `game.fire`. It needs
   only an object with `toField(clientX, clientY)`, which the renderer is.
+  `attachKeys` (`src/input/keys.ts`) adds keyboard play: the arrow keys turn
+  the aim while held (its `tick` is called every frame) and Space fires; it
+  reacts only while a round runs.
   `attachPauseTriggers` calls back on the P and Escape keys and when the page
   becomes hidden.
 - `src/ui/ui.ts` builds the HTML around the canvas: the score, best score,

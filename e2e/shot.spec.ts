@@ -5,7 +5,10 @@ import {
   canvasBox,
   expectAimAt,
   expectedAim,
+  MAX_AIM_DEG,
+  MIN_AIM_DEG,
   openGame,
+  readAim,
   readPhase,
   step,
   toClient,
@@ -83,5 +86,46 @@ test.describe("shot", () => {
     await step(page);
     await expectAimAt(page, target);
     expect(await readPhase(page)).toBe("flying");
+  });
+
+  test("SHOT_05 arrow keys aim", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "keyboard on desktop only");
+    // About 90° per second: half a second turns about 45°.
+    const start = await readAim(page);
+    await page.keyboard.down("ArrowLeft");
+    await step(page, 500);
+    await page.keyboard.up("ArrowLeft");
+    await step(page);
+    const raised = await readAim(page);
+    expect(raised - start, "ArrowLeft raises the aim").toBeGreaterThan(35);
+    expect(raised - start, "ArrowLeft raises the aim").toBeLessThan(55);
+    await page.keyboard.down("ArrowRight");
+    await step(page, 500);
+    await page.keyboard.up("ArrowRight");
+    await step(page);
+    const lowered = await readAim(page);
+    expect(raised - lowered, "ArrowRight lowers the aim").toBeGreaterThan(35);
+    expect(raised - lowered, "ArrowRight lowers the aim").toBeLessThan(55);
+    // A long hold stops at the limits.
+    await page.keyboard.down("ArrowLeft");
+    await step(page, 3_000);
+    await page.keyboard.up("ArrowLeft");
+    await step(page);
+    expect(Math.abs((await readAim(page)) - MAX_AIM_DEG)).toBeLessThan(0.5);
+    await page.keyboard.down("ArrowRight");
+    await step(page, 3_000);
+    await page.keyboard.up("ArrowRight");
+    await step(page);
+    expect(Math.abs((await readAim(page)) - MIN_AIM_DEG)).toBeLessThan(0.5);
+    expect(await readPhase(page)).toBe("aiming");
+  });
+
+  test("SHOT_05 space fires", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "keyboard on desktop only");
+    expect(await readPhase(page)).toBe("aiming");
+    await page.keyboard.press("Space");
+    await step(page);
+    expect(await readPhase(page)).toBe("flying");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 });

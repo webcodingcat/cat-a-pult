@@ -39,8 +39,9 @@ high score.
   - `BubbleKind`: `{type: 'colour', colour: number}`; a tagged union so
     further types can be added
   - `GameEvent`: `{type: 'fired'} | {type: 'bounced', x, y} | {type:
-    'stuck', cell} | {type: 'popped', cells, kind} | {type: 'fell', cells}
-    | {type: 'rowAdded'} | {type: 'over'}`
+    'stuck', cell} | {type: 'popped', cells, kind} | {type: 'fell', cells,
+    kinds} | {type: 'rowAdded'} | {type: 'over'}`; in `fell`, `kinds[i]` is
+    the kind of `cells[i]`
   - `GameConfig` (defaults, all tunable): 11 columns; 6 colours; 8 start
     rows; `fieldHeight` 15 units; `cannon` at `{x: fieldWidth / 2, y:
     14.25}`; `loseRow` 14 (the round is over when a bubble rests in this
@@ -76,8 +77,11 @@ high score.
 - Purpose: turns pointer and keyboard input into calls on the game.
 - Interface: `attachInput(canvas, renderer: FieldMapper, game): () =>
   void` (returns detach; `FieldMapper` is any object with `toField`, such
-  as the renderer). Pointer move or drag aims, pointer up fires; arrow left/right
-  aim, space fires. `attachPauseTriggers(toggle, pause): () => void`:
+  as the renderer). Pointer move or drag aims, pointer up fires.
+  `attachKeys(game): {tick(dtMs): void; detach(): void}`: held arrow
+  left/right turn the aim at `KEY_TURN_RAD_PER_S` (called once per fixed
+  step), space fires once per press; during a round arrows and space do
+  not scroll or press a focused button. `attachPauseTriggers(toggle, pause): () => void`:
   `P` or Escape calls `toggle`, a hidden page calls `pause`.
 - Depends on: core, render (`toField`)
 

@@ -328,7 +328,9 @@ test("core/POP_02 fall", () => {
     { row: 2, col: 3 },
     { row: 3, col: 3 },
   ];
-  expect(ofType(events, "fell")).toEqual([{ type: "fell", cells: fallen }]);
+  expect(ofType(events, "fell")).toEqual([
+    { type: "fell", cells: fallen, kinds: [bubble(1), bubble(4)] },
+  ]);
   for (const cell of fallen) expect(cellAt(game, cell)).toBeNull();
   for (let c = 0; c < 5; c++) {
     expect(cellAt(game, { row: 0, col: c })).toEqual(green);
