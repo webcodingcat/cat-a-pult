@@ -36,7 +36,7 @@ export function attachKeys(game: Game): {
   return {
     tick(dtMs) {
       const dir = (held.left ? 1 : 0) - (held.right ? 1 : 0);
-      if (dir === 0 || !running()) return;
+      if (dir === 0) return;
       game.aim(game.state.aimAngle + (dir * KEY_TURN_RAD_PER_S * dtMs) / 1000);
     },
     detach() {
