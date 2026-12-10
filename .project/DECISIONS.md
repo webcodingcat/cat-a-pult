@@ -5,6 +5,14 @@ here, as long as it holds. Newest entries first.
 
 Format:
 
+## 2026-12-10 High score hidden during a round
+
+- Type: change
+- Phase: feedback
+- What: The bar above the field no longer shows the high score during a round; the start screen and the game-over screen show it (ROUND-07, phase 05). Tests that read the high score from the bar (ROUND-04) read it from the start screen instead; README and docs/ follow.
+- Why: The user at the manual check: "I don't like the display of the high score at the top of the playing field", and chose to hide it during the round.
+- Cost of change: low
+
 ## 2026-12-10 Animation clock advances at most 100 ms per frame
 
 - Type: decision

@@ -51,9 +51,9 @@ it is built.
 
 ## Views
 
-- Start: overlay with the title, three lines of rules and controls, button
-  "Play"
-- Play: HUD row (score, high score, pause button), gauge, field with the
+- Start: overlay with the title, three lines of rules and controls, the
+  high score as a HUD value (0 without a stored one), button "Play"
+- Play: HUD row (score, pause button; no high score during a round), gauge, field with the
   cannon and the current and next bubble at the bottom
 - Pause: overlay with "Paused" and button "Resume"
 - Game over: overlay with score, high score (marked when new) and button

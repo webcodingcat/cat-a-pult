@@ -87,9 +87,9 @@ high score.
 
 ### ui (`src/ui/`)
 
-- Purpose: DOM HUD (score, high score, pressure gauge as
+- Purpose: DOM HUD (score, pressure gauge as
   `role="progressbar"`, pause button) and the screens start, pause, game
-  over.
+  over; the high score is shown on the start and game-over screens only.
 - Interface: `createUi(root, t, handlers: {onStart, onPause, onResume,
   onRestart}): Ui`; `Ui.show(screen: 'start' | 'play' | 'pause' | 'over')`;
   `Ui.update(state, highScore, newHighScore?)`; `Ui.height` (read-only,

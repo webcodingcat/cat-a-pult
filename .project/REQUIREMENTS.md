@@ -55,6 +55,9 @@ or a browser), `none` (wiring or configuration the tests around it cover),
   start a new round (goal 2) [e2e]
 - ROUND-04 The high score is still there after a reload on the same device
   (goal 2) [e2e]
+- ROUND-07 During a round the bar above the field shows the score but not
+  the high score; the start screen and the game-over screen show the high
+  score (goal 2) [e2e]
 - ROUND-05 Player can pause and resume; while paused nothing moves and the
   gauge does not fill (goal 2) [unit]
 - ROUND-06 A start screen explains controls and rules in English and starts
@@ -142,6 +145,7 @@ until a milestone takes it in.
 | ROUND-04 | 03 | x |
 | ROUND-05 | 03 | x |
 | ROUND-06 | 03 | x |
+| ROUND-07 | 05 | |
 | I18N-01 | 03 | x |
 | SHOT-05 | 04 | x |
 | LOOK-01 | 04 | x |
